@@ -1,1 +1,1809 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>De Schatgravers (NGK) — Thema: Namen!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bungee&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Pacifico&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Fredoka', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['"Baloo 2"', 'Fredoka', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255, 209, 102, 0.55) 0%, transparent 38%),
+        radial-gradient(circle at 90% 15%, rgba(255, 77, 109, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(46, 196, 182, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(132, 204, 22, 0.25) 0%, transparent 40%),
+        #fffdf5;
+      min-height: 100vh;
+      touch-action: manipulation;
+    }
+    .fruit-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #ffffff;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12), 0 6px 0 rgba(255, 159, 28, 0.18);
+    }
+    .push-btn { transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease; }
+    .push-btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
+    .push-btn:active { transform: translateY(3px) scale(0.98); }
+    .nav-pill { transition: all 0.18s ease; }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #ff4d6d, #ff9f1c);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #be123c, 0 8px 18px rgba(255, 77, 109, 0.35);
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+    @keyframes tombolaShake {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-4px) rotate(-1.5deg) scale(1.02); }
+      75% { transform: translateY(3px) rotate(1.5deg) scale(0.99); }
+    }
+    .tombola-spinning { animation: tombolaShake 0.16s infinite ease-in-out; }
+    @keyframes popSpotlight {
+      0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+      65% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .pop-spotlight { animation: popSpotlight 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes beloningCapriool {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); }
+      20%  { transform: translateY(-42px) rotate(180deg) scale(1.22); }
+      40%  { transform: translateY(0) rotate(360deg) scale(1.08); }
+      60%  { transform: translateY(-34px) rotate(540deg) scale(1.2); }
+      80%  { transform: translateY(0) rotate(720deg) scale(1.08); }
+      90%  { transform: translateY(-12px) rotate(730deg) scale(1.1); }
+      100% { transform: translateY(0) rotate(720deg) scale(1); }
+    }
+    .capriool-actief {
+      animation: beloningCapriool 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      box-shadow: 0 0 0 6px #ffd166, 0 0 38px rgba(255, 77, 109, 0.7) !important;
+      background: linear-gradient(135deg, #ff4d6d, #ff9f1c, #ffd166, #2ec4b6, #8b5cf6) !important;
+      background-size: 300% 300% !important;
+    }
+    @keyframes bellDance {
+      0%, 100% { transform: rotate(-18deg) scale(1.1); }
+      50% { transform: rotate(22deg) scale(1.25); }
+    }
+    .bell-dance { display: inline-block; animation: bellDance 0.35s infinite ease-in-out; }
+    .question-card { transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+    .question-card.is-lie {
+      border-color: #ff9f1c !important;
+      background-color: #fff7ed !important;
+      box-shadow: 0 10px 25px -5px rgba(255, 159, 28, 0.22);
+    }
+    .btn-surprise {
+      background: linear-gradient(135deg, #ff4d6d 0%, #ff9f1c 35%, #ec4899 70%, #8b5cf6 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite;
+      box-shadow: 0 6px 0 #7e22ce, 0 12px 24px rgba(139, 92, 246, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-surprise:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 0 #7e22ce, 0 16px 28px rgba(139, 92, 246, 0.4); }
+    .btn-surprise:active { transform: translateY(4px) scale(0.98); box-shadow: 0 2px 0 #7e22ce, 0 6px 12px rgba(139, 92, 246, 0.3); }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .pill-btn { transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease; }
+    .pill-btn:active { transform: scale(0.94); }
+    .pill-btn.active {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 rgba(255, 77, 109, 0.35);
+      border-color: #ff4d6d;
+      background-color: #fff1f2;
+      color: #be123c;
+    }
+    #canvas-wrapper { touch-action: none; }
+    #nameCanvas { display: block; width: 100%; height: auto; border-radius: 1.5rem; cursor: grab; }
+    #nameCanvas.draw-mode { cursor: crosshair; }
+    #nameCanvas.dragging { cursor: grabbing; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .toast-show { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    #confetti-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+  <canvas id="confetti-canvas"></canvas>
 
+  <!-- Header & Navigatie -->
+  <div class="sticky top-0 z-40 backdrop-blur-md bg-white/85 border-b-2 border-amber-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-500 via-orange-400 to-yellow-400 text-white flex items-center justify-center text-xl shadow-md">🍍</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none">De Schatgravers • NGK</span>
+              <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-800 text-xs font-bold border border-lime-300">Thema: Namen</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">12 jaar • Fruitige Vrienden-Editie</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div id="header-active-badge" class="px-3 py-1.5 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>👤</span><span id="header-active-name">Nog niemand ingelogd</span>
+          </div>
+          <button type="button" id="btn-toggle-sound" class="px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-200 text-xs sm:text-sm font-bold transition">🔊 Geluid aan</button>
+          <button type="button" id="btn-reset-all" class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-200 text-xs font-bold transition">🧹 Nieuwe groep</button>
+        </div>
+      </div>
+
+      <nav class="grid grid-cols-5 gap-1.5 sm:gap-2.5" aria-label="Schermen">
+        <button type="button" data-screen="1" class="nav-pill active rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🍓</span><span class="hidden md:inline">1. Inloggen</span><span class="md:hidden">1</span></button>
+        <button type="button" data-screen="2" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🔥</span><span class="hidden md:inline">2. Exodus &amp; Tombola</span><span class="md:hidden">2</span></button>
+        <button type="button" data-screen="3" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🕵️</span><span class="hidden md:inline">3. Wie ben ik?</span><span class="md:hidden">3</span></button>
+        <button type="button" data-screen="4" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🎨</span><span class="hidden md:inline">4. Naam versieren</span><span class="md:hidden">4</span></button>
+        <button type="button" data-screen="5" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🧲</span><span class="hidden md:inline">5. Proefje</span><span class="md:hidden">5</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-6">
+
+    <!-- SCHERM 1: INLOGSCHERM -->
+    <section id="screen-1" class="screen-panel space-y-6">
+      <header class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border-2 border-pink-200 text-pink-600 text-xs sm:text-sm font-bold">
+          <span>🍉</span><span>Scherm 1 • Inchecken met jouw voornaam</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">Yo Schatgravers! Wie is er allemaal? 👋</h1>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+          Het thema vandaag is <strong>Namen</strong>. Typ hieronder jouw voornaam en klik op inloggen. Iedereen die inlogt komt direct zichtbaar op het Namen-Prikbord!
+        </p>
+      </header>
+
+      <div class="fruit-card rounded-3xl p-5 sm:p-8 max-w-2xl mx-auto">
+        <form id="login-form" class="flex flex-col sm:flex-row gap-3">
+          <div class="flex-1">
+            <label for="login-name-input" class="block text-sm font-bold text-slate-700 mb-1.5 ml-1">Jouw voornaam (geen geheimen, we zijn toch bijna 13 😎):</label>
+            <input type="text" id="login-name-input" maxlength="24" placeholder="Typ jouw voornaam..." autocomplete="off" class="w-full rounded-2xl border-2 border-orange-300 bg-amber-50/50 px-4 py-3.5 text-lg font-bold text-slate-900 placeholder-orange-300 focus:outline-none focus:border-pink-500 focus:bg-white transition" />
+          </div>
+          <div class="sm:self-end">
+            <button type="submit" class="push-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-orange-500 text-white font-extrabold text-lg shadow-[0_5px_0_#be123c]">🚀 Log in!</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="fruit-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span>🍍</span><span>Alle ingelogde Schatgravers (<span id="logged-count">0</span>)</span>
+          </h2>
+          <span class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full border border-teal-200">Tik op een naam om die speler actief te maken</span>
+        </div>
+        <div id="logged-names-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+        <div id="no-players-hint" class="text-center py-8 bg-amber-50/70 rounded-2xl border-2 border-dashed border-amber-300 text-amber-800 text-sm sm:text-base font-medium">
+          🍍 Er is nog niemand ingelogd. Typ hierboven de eerste voornaam om het Namen-Prikbord te vullen!
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <button type="button" onclick="goToScreen(2)" class="push-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-teal-500 to-lime-500 text-white font-extrabold text-lg shadow-[0_6px_0_#0f766e] flex items-center gap-2">
+          <span>🔥 Door naar Scherm 2: Exodus 3 &amp; de Tombola!</span><span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCHERM 2: EXODUS 3:1-15 & VRAAG-TOMBOLA -->
+    <section id="screen-2" class="screen-panel hidden space-y-6">
+      <header class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border-2 border-orange-200 text-orange-600 text-xs sm:text-sm font-bold">
+          <span>🔥</span><span>Scherm 2 • Bijbelverhaal: Exodus 3:1-15</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">God stuurt Mozes naar Egypte</h1>
+      </header>
+
+      <article class="fruit-card rounded-3xl p-5 sm:p-8 space-y-5 text-slate-800 leading-relaxed text-base sm:text-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-amber-100">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold">📖 Exodus 3:1-15</span>
+          <span class="text-xs font-semibold text-slate-500">Lees het verhaal goed door voor de Tombola!</span>
+        </div>
+        <div class="space-y-4">
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-pink-600">🌿 God spreekt met Mozes</h2>
+          <p>Mozes zorgde voor de schapen en geiten van zijn schoonvader Jetro, de priester van Midjan. Op een dag ging hij met de dieren ver de woestijn in. Hij kwam bij de berg Horeb. De Horeb was een heilige berg. Daar kwam de engel van de Heer naar hem toe, als een vuur in een doornstruik. Mozes zag dat de struik in brand stond, maar de struik verbrandde niet. Mozes dacht: Hoe kan dat? Hoe komt het dat die struik niet verbrandt? Ik zal eens gaan kijken.</p>
+          <p>Toen de Heer zag dat Mozes dichterbij kwam, riep hij vanuit de struik: ‘Mozes!’ ‘Ja, ik luister,’ antwoordde Mozes. De Heer zei: ‘Kom niet dichterbij, en trek je schoenen uit. Want je staat op heilige grond. Ik ben de God van je vader, ik ben de God van Abraham, Isaak en Jakob.’ Toen hield Mozes zijn handen voor zijn gezicht, want hij durfde niet naar God te kijken.</p>
+
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-orange-600 pt-2">🏜️ Mozes moet de Israëlieten uit Egypte halen</h2>
+          <p>De Heer zei: ‘Ik heb gezien hoe moeilijk mijn volk het heeft in Egypte. Ik heb gezien hoe ze onderdrukt worden, en ik heb gehoord hoe ze om hulp roepen. Ik weet hoe ze lijden. Nu ben ik gekomen om ze te bevrijden uit de macht van de Egyptenaren. Ik zal ze naar een land brengen waar nu andere volken wonen: Kanaänieten, Hethieten, Amorieten, Perizzieten, Chiwwieten en Jebusieten. Het is een mooi, groot land. En er is genoeg te eten en te drinken, meer dan genoeg voor iedereen.</p>
+          <p>Ik stuur jou naar de farao. Want ik heb gehoord hoe de Israëlieten om hulp roepen. En ik heb gezien hoe de Egyptenaren hen onderdrukken. Jij moet mijn volk uit Egypte weghalen.’</p>
+
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-teal-600 pt-2">✨ Mozes weigert</h2>
+          <p>Maar Mozes zei tegen God: ‘Ik? Moet ik naar de farao gaan en de Israëlieten uit Egypte weghalen? Dat kan ik niet.’ God zei: ‘Ik zal altijd bij je zijn. Jij zult het volk uit Egypte weghalen, en hier op deze berg zullen jullie mij vereren. Dan zul je zeker weten dat ik je gestuurd heb.’</p>
+          <p>Mozes zei: ‘Ik moet dus tegen de Israëlieten zeggen dat de God van hun voorouders mij gestuurd heeft. Maar wat moet ik zeggen als ze vragen hoe die God heet?’</p>
+          <p class="bg-gradient-to-r from-amber-50 to-pink-50 p-4 rounded-2xl border-2 border-amber-200 font-medium">Toen zei God: ‘Ik ben degene die er altijd is. Je moet tegen de Israëlieten zeggen dat ‘Ik ben er altijd’ je gestuurd heeft. Dat zal mijn naam zijn. Zo moeten ze mij voortaan noemen. Ik ben de Heer, de God van hun voorouders, de God van Abraham, Isaak en Jakob.</p>
+        </div>
+      </article>
+
+      <!-- Tombola -->
+      <section class="fruit-card rounded-3xl p-5 sm:p-8 border-4 border-pink-300 bg-gradient-to-b from-white to-amber-50/60 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold mb-1">🎰 TOMBOLA-TIJD!</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Wie krijgt welke vraag?</h2>
+          </div>
+          <span id="tombola-progress" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-amber-300 text-amber-900 text-xs sm:text-sm font-bold">Vragen over: 6 / 6</span>
+        </div>
+
+        <div id="tombola-no-players" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-800 text-sm font-bold flex flex-wrap items-center justify-between gap-3">
+          <span>🍉 Er zijn nog geen namen ingelogd op Scherm 1! Log eerst kinderen in voor de Tombola.</span>
+          <button type="button" onclick="goToScreen(1)" class="px-4 py-2 rounded-xl bg-rose-500 text-white font-bold text-xs">Naar Scherm 1</button>
+        </div>
+
+        <div class="text-center">
+          <button type="button" id="btn-spin-tombola" class="push-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white font-extrabold text-lg sm:text-xl shadow-[0_6px_0_#6b21a8] inline-flex items-center gap-3">
+            <span class="text-2xl">🎰</span><span id="btn-spin-text">Draai de Tombola! (Naam &amp; Vraag)</span>
+          </button>
+        </div>
+
+        <div id="tombola-stage" class="hidden space-y-5">
+          <div class="text-center">
+            <p id="tombola-tagline" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-pink-600 mb-2">🎤 De schijnwerper staat op...</p>
+            <div class="inline-flex items-center justify-center gap-3 sm:gap-5 flex-wrap">
+              <span id="tombola-bell-left" class="hidden text-3xl sm:text-4xl bell-dance">🎺</span>
+              <div id="tombola-name-spotlight" class="px-7 py-4 sm:px-10 sm:py-5 rounded-3xl bg-gradient-to-r from-pink-500 via-orange-400 to-yellow-400 text-white font-display font-extrabold text-3xl sm:text-5xl shadow-[0_8px_0_#be123c] border-4 border-white tracking-wide select-none">...</div>
+              <span id="tombola-bell-right" class="hidden text-3xl sm:text-4xl bell-dance">🔔</span>
+            </div>
+            <div id="capriool-banner" class="hidden mt-3 text-base sm:text-lg font-extrabold text-emerald-700 bg-emerald-100 border-2 border-emerald-300 inline-block px-4 py-1.5 rounded-full">
+              🎉 YES! Beloningscapriool met confetti, toeters en bellen!! 🎺🔔
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border-2 border-teal-300 shadow-sm">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-teal-600 mb-1">❓ Jouw vraag uit Exodus 3:</div>
+            <p id="tombola-question-text" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">...</p>
+          </div>
+
+          <div id="tombola-answer-area" class="hidden space-y-4">
+            <div>
+              <label for="tombola-answer-input" class="block text-sm font-bold text-slate-700 mb-1.5">Typ hier het antwoord:</label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <textarea id="tombola-answer-input" rows="2" placeholder="Typ hier het antwoord op de vraag..." class="flex-1 rounded-2xl border-2 border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus:outline-none focus:border-teal-500 transition resize-y"></textarea>
+                <button type="button" id="btn-submit-answer" class="push-btn sm:self-end px-6 py-3.5 rounded-2xl bg-teal-500 text-white font-extrabold text-base shadow-[0_5px_0_#0f766e] shrink-0">📩 Antwoord invoegen</button>
+              </div>
+            </div>
+
+            <div id="tombola-submitted-card" class="hidden bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+              <div class="text-xs font-extrabold text-sky-700 mb-1">💬 Ingevoegd antwoord:</div>
+              <p id="tombola-submitted-text" class="text-slate-900 font-bold text-base sm:text-lg"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="button" id="btn-leader-correct" class="push-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-500 text-white font-extrabold text-base sm:text-lg shadow-[0_5px_0_#15803d] flex items-center gap-2">
+                <span>✅ Begeleider: Correct! (Beloningscapriool!)</span><span>🎺🔔</span>
+              </button>
+              <button type="button" id="btn-next-tombola" class="push-btn px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-base shadow-[0_5px_0_#b45309] flex items-center gap-2">
+                <span>🎰 Volgende vraag &amp; volgende naam</span><span>➡️</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tombola-log-wrapper" class="hidden pt-4 border-t-2 border-amber-200/70">
+          <h3 class="text-sm font-extrabold text-slate-600 uppercase tracking-wider mb-3">📜 Al gestelde vragen in deze ronde:</h3>
+          <div id="tombola-log-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <div class="flex justify-center">
+        <button type="button" onclick="goToScreen(3)" class="push-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-extrabold text-lg shadow-[0_6px_0_#7e22ce] flex items-center gap-2">
+          <span>🕵️ Door naar Scherm 3: Wie ben ik?</span><span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCHERM 3: WIE BEN IK? (GEMINI FORMULIER + RAAD-SPEL) -->
+    <section id="screen-3" class="screen-panel hidden space-y-6">
+      <header class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border-2 border-purple-200 text-purple-700 text-xs sm:text-sm font-bold">
+          <span>🕵️</span><span>Scherm 3 • Gezelschapsspel: 1 leugentje &amp; Raad de Naam!</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">Wie ben ik? — Met een leugentje 🤫</h1>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          Vul de 5 vragen in, maar vertel bij <strong>precies één</strong> van de vragen een geloofwaardig leugentje! Markeer dat veld met de knop
+          <span class="inline-block font-semibold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">Dit is mijn leugentje</span>.
+        </p>
+      </header>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" id="tab-s3-form" class="push-btn px-5 py-2.5 rounded-2xl bg-pink-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#be123c]">📝 1. Formulier invullen</button>
+        <button type="button" id="tab-s3-guess" class="push-btn px-5 py-2.5 rounded-2xl bg-white text-slate-700 border-2 border-purple-300 font-extrabold text-sm sm:text-base shadow-[0_4px_0_#c084fc]">
+          🎯 2. Raad-Spel: Alle formulieren (<span id="s3-cards-count">0</span>)
+        </button>
+      </div>
+
+      <!-- SUBSCHERM 3A: FORMULIER -->
+      <div id="s3-form-view" class="max-w-2xl mx-auto space-y-5">
+        <div class="fruit-card rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-50 to-pink-50 border-2 border-indigo-200">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🔒</span>
+              <div>
+                <div class="text-sm font-extrabold text-slate-900">Jouw naam is automatisch gekoppeld en verborgen!</div>
+                <div class="text-xs text-slate-600 font-medium">Zo kunnen je groepsgenoten lekker niet spieken wie dit invult 😎</div>
+              </div>
+            </div>
+            <button type="button" id="btn-s3-switch-player" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-extrabold transition">🔄 Wissel speler (privé)</button>
+          </div>
+          <div id="s3-player-picker" class="hidden mt-4 pt-3 border-t border-indigo-200">
+            <p class="text-xs font-bold text-slate-700 mb-2">Kies wie er nu achter het scherm zit om zijn/haar formulier in te vullen (klik = direct weer verborgen!):</p>
+            <div id="s3-player-picker-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div id="error-banner" role="alert" class="hidden p-4 rounded-2xl bg-red-50 border-2 border-red-200 text-red-800 shadow-sm flex items-start gap-3">
+          <span class="text-lg">⚠️</span>
+          <div class="text-sm font-bold" id="error-message">Controleer je antwoorden.</div>
+        </div>
+
+        <form id="game-form" novalidate class="space-y-5">
+          <input type="hidden" id="player-name" name="playerName" value="" />
+          <div id="questions-container" class="space-y-5"></div>
+          <div class="pt-2">
+            <button type="submit" class="push-btn w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-orange-500 to-amber-500 text-white font-extrabold text-base sm:text-lg shadow-[0_6px_0_#be123c] flex items-center justify-center gap-2">
+              <span>Inzending opslaan &amp; spelkaart maken</span><span>➡️</span>
+            </button>
+          </div>
+        </form>
+
+        <section id="result-view" class="hidden space-y-6">
+          <div class="fruit-card rounded-3xl p-6 sm:p-8 text-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">🎉</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Inzending voltooid!</h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto">
+              Top gedaan! Jouw kaart is veilig en anoniem opgeslagen in het Raad-Spel. Kies wat je wilt kopiëren of laat de volgende speler invullen.
+            </p>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="btn-copy-secret" class="push-btn w-full py-3.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-[0_4px_0_#c2410c] flex items-center justify-center gap-2">
+                <span>🔒</span><span>Kopieer spelleider-overzicht</span>
+              </button>
+              <button type="button" id="btn-copy-anon" class="push-btn w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-[0_4px_0_#3730a3] flex items-center justify-center gap-2">
+                <span>📋</span><span>Kopieer anonieme spelkaart</span>
+              </button>
+            </div>
+            <div class="mt-4">
+              <button type="button" id="btn-toggle-preview" class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition py-2 px-3 rounded-lg hover:bg-indigo-50">
+                <span id="toggle-preview-text">Toon anonieme spelkaart</span>
+                <span id="toggle-preview-icon" class="transition-transform inline-block">▼</span>
+              </button>
+            </div>
+            <div id="anon-preview" class="hidden mt-4 text-left bg-amber-50/70 rounded-2xl p-5 border-2 border-amber-200 space-y-3">
+              <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Anonieme spelkaart</span>
+                <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">Wie ben ik?</span>
+              </div>
+              <ol id="anon-preview-list" class="space-y-3 text-sm text-slate-800 list-decimal list-inside"></ol>
+            </div>
+            <div class="mt-8 pt-6 border-t-2 border-slate-100 flex flex-col sm:flex-row gap-3 justify-center">
+              <button type="button" id="btn-reset" class="push-btn px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">🔄 Nieuwe speler invullen</button>
+              <button type="button" id="btn-go-guess-board" class="push-btn px-6 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-lime-500 text-white font-extrabold text-sm shadow-[0_4px_0_#0f766e]">🎯 Naar het Raad-Spel (Alle formulieren)</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUBSCHERM 3B: RAAD-SPEL -->
+      <div id="s3-guess-view" class="hidden space-y-6">
+        <div class="fruit-card rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-amber-50 via-pink-50 to-sky-50 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold text-slate-900">🔍 Alle ingevulde formulieren</h2>
+            <p class="text-sm text-slate-600 font-medium">Elk kind noteert bij elk formulier welke naam erbij hoort. Klaar? Dan klikt de docent op <strong>Namen onthullen</strong>!</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="btn-reveal-names" class="push-btn px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-extrabold text-sm sm:text-base shadow-[0_5px_0_#6b21a8]">🔓 Docent: Namen onthullen!</button>
+            <button type="button" id="btn-hide-names" class="hidden push-btn px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">🙈 Verberg namen weer</button>
+          </div>
+        </div>
+
+        <div id="s3-fame-scoreboard" class="hidden fruit-card rounded-3xl p-5 sm:p-7 border-4 border-yellow-300 bg-gradient-to-br from-yellow-50 via-white to-pink-50 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-yellow-200 text-yellow-900 text-xs font-extrabold mb-1">🏆 DE GROTE UITSLAG</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Hoe bekend is elke naam?</h3>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">Berekend uit hoe vaak de juiste naam aan het formulier is toegevoegd</span>
+          </div>
+          <div id="s3-fame-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <div id="s3-empty-board" class="fruit-card rounded-3xl p-8 text-center space-y-3">
+          <div class="text-4xl">🕵️‍♂️</div>
+          <h3 class="font-display text-xl font-extrabold text-slate-900">Er zijn nog geen formulieren ingevuld!</h3>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">Laat eerst de kinderen om de beurt het formulier bij "1. Formulier invullen" invullen. Daarna verschijnen ze hier allemaal anoniem op één groot scherm!</p>
+          <button type="button" onclick="switchS3Tab('form')" class="push-btn px-6 py-3 rounded-2xl bg-pink-500 text-white font-extrabold text-sm shadow-[0_4px_0_#be123c]">📝 Terug naar formulier invullen</button>
+        </div>
+
+        <div id="s3-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </div>
+
+      <div class="flex justify-center pt-2">
+        <button type="button" onclick="goToScreen(4)" class="push-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500 text-white font-extrabold text-lg shadow-[0_6px_0_#9d174d] flex items-center gap-2">
+          <span>🎨 Door naar Scherm 4: Versier je naam!</span><span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCHERM 4: DE KNUTSELPAGINA -->
+    <section id="screen-4" class="screen-panel hidden space-y-6">
+      <header class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border-2 border-amber-200 text-amber-700 text-xs sm:text-sm font-bold">
+          <span>🎨</span><span>Scherm 4 • Digitaal Knutselblok</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 drop-shadow-sm">Versier je naam! ✨</h1>
+      </header>
+
+      <section class="fruit-card rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row gap-3 sm:gap-4 items-stretch md:items-center">
+          <div class="flex-1">
+            <label for="nameInput" class="block text-xs sm:text-sm font-bold text-slate-600 mb-1 ml-1">Jouw naam (automatisch uit Scherm 1, pas gerust aan!):</label>
+            <input id="nameInput" type="text" value="" maxlength="18" placeholder="Typ jouw naam..." class="w-full rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 px-4 py-3 text-xl sm:text-2xl font-bold text-indigo-900 placeholder-indigo-300 focus:outline-none focus:border-indigo-500 focus:bg-white transition" />
+          </div>
+          <button type="button" id="btnSurprise" class="btn-surprise text-white font-bold text-lg sm:text-xl px-6 py-3.5 sm:py-4 rounded-2xl flex items-center justify-center gap-2 shrink-0 select-none">
+            <span class="text-2xl">🎲</span><span>Verras mij!</span>
+          </button>
+          <button type="button" id="btnDownload" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-base sm:text-lg px-5 py-3.5 sm:py-4 rounded-2xl shadow-[0_5px_0_#047857] transition flex items-center justify-center gap-2 shrink-0 select-none">
+            <span class="text-xl">💾</span><span>Download PNG</span>
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <div id="canvas-wrapper" class="relative bg-white p-2 sm:p-3 rounded-[2rem] shadow-xl border-4 border-white ring-2 ring-pink-200">
+          <canvas id="nameCanvas" width="1000" height="520" aria-label="Jouw versierde naam"></canvas>
+          <div id="modeBadge" class="pointer-events-none absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1 rounded-full bg-white/90 backdrop-blur shadow text-xs sm:text-sm font-bold text-slate-700 border border-slate-200 flex items-center gap-1.5">
+            <span>✋</span><span>Sleep stickers rond</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="space-y-5">
+          <section class="fruit-card rounded-3xl p-4 sm:p-5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-3">🖼️ Achtergrond</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="bgButtons">
+              <button type="button" data-bg="pastel" class="pill-btn active rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🍬 Pastel</button>
+              <button type="button" data-bg="confetti" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🎉 Confetti</button>
+              <button type="button" data-bg="stars" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🌌 Sterrenhemel</button>
+              <button type="button" data-bg="rainbow" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🌈 Regenboog</button>
+              <button type="button" data-bg="grid" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">📓 Ruitjespapier</button>
+              <button type="button" id="btnToggleBorder" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🖼️ Rand: Aan</button>
+            </div>
+          </section>
+
+          <section class="fruit-card rounded-3xl p-4 sm:p-5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-3">🔤 Lettertype</h2>
+            <div class="grid grid-cols-2 gap-2.5 mb-5" id="fontButtons">
+              <button type="button" data-font="Baloo 2" class="pill-btn active rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold" style="font-family: 'Baloo 2', sans-serif;">Blokletters</button>
+              <button type="button" data-font="Pacifico" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm" style="font-family: 'Pacifico', cursive;">Speels schrift</button>
+              <button type="button" data-font="Bungee" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm" style="font-family: 'Bungee', sans-serif;">Vet &amp; Stoer</button>
+              <button type="button" data-font="Press Start 2P" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-2 py-2.5 text-[11px]" style="font-family: 'Press Start 2P', monospace;">Retro Game</button>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-3">✨ Kleur &amp; Effect</h2>
+            <div class="grid grid-cols-2 gap-2.5" id="effectButtons">
+              <button type="button" data-effect="rainbow" class="pill-btn active rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🌈 Regenboogtekst</button>
+              <button type="button" data-effect="neon" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">💡 Neon-gloed</button>
+              <button type="button" data-effect="3d" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🧊 3D-schaduw</button>
+              <button type="button" data-effect="wave" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold">🌊 Golfbeweging</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="space-y-5">
+          <section class="fruit-card rounded-3xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">⭐ Stickers toevoegen</h2>
+              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Tik om te plakken</span>
+            </div>
+            <div class="grid grid-cols-6 gap-2" id="stickerButtons"></div>
+          </section>
+
+          <section class="fruit-card rounded-3xl p-4 sm:p-5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-3">🖍️ Teken-stift &amp; Opruimen</h2>
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+              <button type="button" id="btnModeMove" class="pill-btn active rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-3 text-sm font-bold">✋ Sleep stickers</button>
+              <button type="button" id="btnModeDraw" class="pill-btn rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-3 text-sm font-bold">✏️ Teken-stift</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mb-4" id="brushColors">
+              <span class="text-xs font-bold text-slate-500 mr-1">Kleur:</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btnUndo" class="rounded-2xl bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 font-bold text-sm px-4 py-3 border-2 border-amber-200 transition">↩️ Laatste weg</button>
+              <button type="button" id="btnClear" class="rounded-2xl bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-sm px-4 py-3 border-2 border-rose-200 transition">🗑️ Alles wissen</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="flex justify-center pt-2">
+        <button type="button" onclick="goToScreen(5)" class="push-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 text-white font-extrabold text-lg shadow-[0_6px_0_#0369a1] flex items-center gap-2">
+          <span>🧲 Door naar het laatste scherm: De Praktijkopstelling!</span><span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCHERM 5: PRAKTIJKOPSTELLING (MAGNEET, NAALD & PUNAISE) -->
+    <section id="screen-5" class="screen-panel hidden space-y-6">
+      <header class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border-2 border-sky-200 text-sky-700 text-xs sm:text-sm font-bold">
+          <span>🧲</span><span>Scherm 5 • Laatste scherm: Praktijkopstelling</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">Het Proefje: Punaise, Naald &amp; Magneet! 🧪</h1>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">Volg de 4 stappen uit het stripverhaal met de echte spullen op tafel. Je kunt elk stapje ook op het scherm uittesten!</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- STAP 1 -->
+        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-yellow-300">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">1</span>
+              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 1</span>
+            </div>
+            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
+              LEG DE PUNAISE VOOR JE NEER MET DE PUNT NAAR BOVEN.
+            </div>
+          </div>
+          <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden">
+            <svg viewBox="0 0 320 170" class="w-full h-44">
+              <rect width="320" height="130" fill="#7dd3fc" />
+              <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
+              <ellipse cx="160" cy="136" rx="34" ry="11" fill="#94a3b8" stroke="#1e293b" stroke-width="3" />
+              <polygon points="154,132 160,72 166,132" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- STAP 2 -->
+        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-yellow-300">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">2</span>
+              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 2</span>
+            </div>
+            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
+              PAK DE NAALD EN HOUD HEM TEGEN DE PUNT VAN DE PUNAISE. BEWEEG DE NAALD OMHOOG.
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden">
+              <svg viewBox="0 0 320 170" class="w-full h-44">
+                <rect width="320" height="130" fill="#7dd3fc" />
+                <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
+                <ellipse cx="120" cy="136" rx="30" ry="10" fill="#94a3b8" stroke="#1e293b" stroke-width="3" />
+                <polygon points="115,132 120,76 125,132" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
+                <g id="step2-needle" style="transition: transform 0.6s ease;">
+                  <polygon points="120,74 265,42 267,50 122,78" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
+                  <circle cx="268" cy="46" r="14" fill="#fdba74" stroke="#1e293b" stroke-width="3" />
+                </g>
+              </svg>
+            </div>
+            <button type="button" id="btn-test-step2" class="push-btn w-full py-2.5 rounded-xl bg-sky-500 text-white font-extrabold text-sm shadow-[0_4px_0_#0369a1]">👆 Test in beeld: Beweeg naald omhoog</button>
+            <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
+              <div class="px-5 py-2.5 rounded-full bg-lime-500 border-2 border-slate-900 text-slate-900 font-extrabold text-xs sm:text-sm shrink-0">WAT GEBEURT ER?</div>
+              <input type="text" id="exp-step2-obs" placeholder="Typ wat er in jouw proefje gebeurt..." class="w-full rounded-xl border-2 border-lime-400 bg-lime-50/50 px-3.5 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-lime-600 focus:bg-white" />
+            </div>
+          </div>
+        </article>
+
+        <!-- STAP 3 -->
+        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-orange-300">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">3</span>
+              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 3</span>
+            </div>
+            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
+              STRIJK NU MET DE MAGNEET TWINTIG KEER VAN BENEDEN NAAR BOVEN, LANGS DE NAALD.
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden relative">
+              <svg viewBox="0 0 320 170" class="w-full h-44">
+                <rect width="320" height="130" fill="#7dd3fc" />
+                <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
+                <ellipse cx="70" cy="136" rx="22" ry="7" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5" />
+                <polygon points="66,134 70,98 74,134" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" />
+                <polygon points="130,85 245,80 245,88 130,90" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
+                <g id="step3-magnet" style="transition: transform 0.2s ease;">
+                  <path d="M 195 100 C 175 100, 175 135, 195 135 L 225 135 L 225 123 L 198 123 C 189 123, 189 112, 198 112 L 225 112 L 225 100 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3" />
+                  <rect x="215" y="100" width="12" height="12" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
+                  <rect x="215" y="123" width="12" height="12" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
+                </g>
+              </svg>
+              <div id="stroke-counter-badge" class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-white/95 border-2 border-slate-800 text-xs font-extrabold text-slate-900">0 / 20 keer</div>
+            </div>
+            <div class="relative bg-orange-400 border-2 border-slate-900 rounded-2xl p-3.5 pl-7 text-slate-900 font-extrabold text-xs sm:text-sm uppercase leading-snug">
+              <span class="absolute -left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">!</span>
+              BEWEEG DE NAALD NU TWINTIG KEER LANGS DE MAGNEET. DOE DIT STEEDS OP DEZELFDE MANIER, DUS VAN BOVEN NAAR BENEDEN.
+            </div>
+            <div class="space-y-2">
+              <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+                <div id="stroke-progress-bar" class="h-full bg-gradient-to-r from-orange-500 to-pink-500 transition-all duration-150" style="width: 0%;"></div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="btn-stroke-once" class="push-btn flex-1 py-2.5 rounded-xl bg-orange-500 text-white font-extrabold text-sm shadow-[0_4px_0_#c2410c]">
+                  🧲 Strijk +1 keer (<span id="stroke-count-text">0</span>/20)
+                </button>
+                <button type="button" id="btn-stroke-20" class="push-btn px-4 py-2.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm">⚡ Tel direct tot 20</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STAP 4 -->
+        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-lime-400">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">4</span>
+              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 4</span>
+            </div>
+            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
+              HOUD DE NAALD NOG EEN KEER TEGEN DE PUNAISE EN BEWEEG DE NAALD VOORZICHTIG OMHOOG.
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden">
+              <svg viewBox="0 0 320 170" class="w-full h-44">
+                <rect width="320" height="130" fill="#7dd3fc" />
+                <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
+                <g id="step4-lift-group" style="transition: transform 0.7s ease;">
+                  <ellipse cx="120" cy="136" rx="30" ry="10" fill="#94a3b8" stroke="#1e293b" stroke-width="3" />
+                  <polygon points="115,132 120,76 125,132" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
+                  <polygon points="120,74 265,42 267,50 122,78" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
+                  <circle cx="268" cy="46" r="14" fill="#fdba74" stroke="#1e293b" stroke-width="3" />
+                </g>
+              </svg>
+            </div>
+            <button type="button" id="btn-test-step4" class="push-btn w-full py-2.5 rounded-xl bg-teal-500 text-white font-extrabold text-sm shadow-[0_4px_0_#0f766e]">👆 Test in beeld: Beweeg naald voorzichtig omhoog</button>
+            <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
+              <div class="px-5 py-2.5 rounded-full bg-lime-500 border-2 border-slate-900 text-slate-900 font-extrabold text-xs sm:text-sm shrink-0">WAT GEBEURT ER NU?</div>
+              <input type="text" id="exp-step4-obs" placeholder="Typ wat er nu gebeurt!" class="w-full rounded-xl border-2 border-lime-400 bg-lime-50/50 px-3.5 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-lime-600 focus:bg-white" />
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center pt-2">
+        <button type="button" id="btn-finish-experiment" class="push-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-orange-500 to-yellow-500 text-white font-extrabold text-lg shadow-[0_6px_0_#be123c] inline-flex items-center gap-2">
+          <span>🎉 Proefje gelukt! Geef een Schatgravers-applaus!</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white font-bold text-sm shadow-2xl flex items-center gap-2">
+    <span id="toastIcon">✨</span><span id="toastText">Gelukt!</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ngk_schatgravers_namen_v1';
+      const EXODUS_QUESTIONS = [
+        'Hoe spreekt God met Mozes?',
+        'Wat gebeurt er in het verhaal?',
+        'Welke opdracht krijgt Mozes van God?',
+        'Wat moet Mozes zeggen als het volke de naam van God wil weten?',
+        'Welke naam geeft God Zichzelf?',
+        'Past de naam die God Zichzelf gegeven heeft bij Hem?',
+      ];
+      const FRUIT_BADGES = [
+        { emoji: '🍉', bg: 'from-pink-500 to-rose-500', border: 'border-pink-300' },
+        { emoji: '🍍', bg: 'from-amber-400 to-yellow-500', border: 'border-amber-300' },
+        { emoji: '🍓', bg: 'from-rose-500 to-orange-500', border: 'border-rose-300' },
+        { emoji: '🥝', bg: 'from-lime-500 to-emerald-500', border: 'border-lime-300' },
+        { emoji: '🍊', bg: 'from-orange-400 to-amber-500', border: 'border-orange-300' },
+        { emoji: '🫐', bg: 'from-indigo-500 to-purple-500', border: 'border-indigo-300' },
+        { emoji: '🍇', bg: 'from-purple-500 to-pink-500', border: 'border-purple-300' },
+        { emoji: '🍋', bg: 'from-yellow-400 to-lime-500', border: 'border-yellow-300' },
+      ];
+      const SPOTLIGHT_INTROS = [
+        '🍍 DE FRUIT-SPOTLIGHT SCHIJNT OP:',
+        '🚨 TOMBOLA-ALARM! HET IS DE BEURT AAN:',
+        '🎤 PAK DE MICROFOON, WANT HET IS:',
+        '🌟 DE GELUKSVOGEL VAN DEZE RONDE:',
+        '🍉 KLAAR VOOR DE START:',
+      ];
+      const S3_QUESTIONS = [
+        { label: 'Een opvallend feitje of gewoonte', ph: 'Bijv. "Ik drink mijn koffie altijd met zout" of "Ik heb ooit een figurantenrol gehad."', color: 'pink-500', border: 'border-pink-200' },
+        { label: 'Een ongemakkelijke of verrassende bekentenis / guilty pleasure', ph: 'Bijv. "Ik kan niet slapen zonder de tv aan" of "Ik heb nog nooit een Harry Potter-film afgekeken."', color: 'orange-500', border: 'border-orange-200' },
+        { label: 'Een plek of reis die je heeft gevormd', ph: 'Bijv. "Mijn favoriete plek is een camping in de Ardennen" of "Ik ben ooit gestrand in Lissabon."', color: 'teal-500', border: 'border-teal-200' },
+        { label: 'Een verborgen talent, hobby of skill', ph: 'Bijv. "Ik los een Rubik\'s cube op in een minuut" of "Ik bak de beste appeltaart."', color: 'lime-500', border: 'border-lime-300' },
+        { label: 'Een sterke mening of uitspraak', ph: 'Bijv. "Ananas hoort absoluut op pizza" of "Vroeg opstaan is de enige manier om productief te zijn."', color: 'purple-500', border: 'border-purple-200' },
+      ];
+
+      let appState = loadState();
+      let soundEnabled = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let tombolaSpinning = false;
+      let lastAutoCraftName = null;
+      let currentSubmission = null;
+
+      function defaultState() {
+        return {
+          currentScreen: 1,
+          players: [],
+          activePlayer: '',
+          tombola: { remainingQuestions: [0, 1, 2, 3, 4, 5], remainingNames: [], currentQuestionIdx: null, currentPlayerName: null, submittedAnswer: '', isCorrect: false, log: [] },
+          submissions: [],
+          shuffledOrder: [],
+          guesses: {},
+          revealed: false,
+          experiment: { step2Obs: '', strokes: 0, step4Obs: '' },
+        };
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+        } catch (e) { return defaultState(); }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      }
+
+      // Toast
+      const toast = document.getElementById('toast');
+      const toastIcon = document.getElementById('toastIcon');
+      const toastText = document.getElementById('toastText');
+      function showToast(msg, icon = '✨') {
+        toastText.textContent = msg;
+        toastIcon.textContent = icon;
+        toast.classList.remove('hidden', 'toast-show');
+        void toast.offsetWidth;
+        toast.classList.add('toast-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      }
+
+      // Web Audio (toeters & bellen + ticks)
+      function getAudioContext() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+      function playTick(pitch = 620) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(pitch, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.07);
+      }
+      function playToetersEnBellen() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [{ f: 523.25, s: 0, d: 0.14 }, { f: 659.25, s: 0.13, d: 0.14 }, { f: 783.99, s: 0.26, d: 0.16 }, { f: 1046.5, s: 0.42, d: 0.55 }].forEach((n) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(n.f, now + n.s);
+          gain.gain.setValueAtTime(0.001, now + n.s);
+          gain.gain.linearRampToValueAtTime(0.13, now + n.s + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.s + n.d);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + n.s); osc.stop(now + n.s + n.d + 0.02);
+        });
+        [0.1, 0.25, 0.42, 0.58, 0.75, 0.92].forEach((t, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(i % 2 === 0 ? 1567.98 : 2093.0, now + t);
+          gain.gain.setValueAtTime(0.12, now + t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.35);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + t); osc.stop(now + t + 0.38);
+        });
+      }
+      document.getElementById('btn-toggle-sound').addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        this.textContent = soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+        showToast(soundEnabled ? 'Geluid staat aan!' : 'Geluid gedempt', soundEnabled ? '🔊' : '🔇');
+      });
+
+      // Confetti
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiParticles = [], confettiAnimating = false;
+      function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+      function launchConfetti(amount = 150) {
+        const colors = ['#ff4d6d', '#ff9f1c', '#ffd166', '#2ec4b6', '#84cc16', '#8b5cf6', '#38bdf8'];
+        for (let i = 0; i < amount; i++) {
+          confettiParticles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 120,
+            vx: (Math.random() - 0.5) * 18, vy: -6 - Math.random() * 14,
+            w: 7 + Math.random() * 8, h: 5 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.3,
+            color: colors[Math.floor(Math.random() * colors.length)], life: 1,
+          });
+        }
+        if (!confettiAnimating) { confettiAnimating = true; requestAnimationFrame(animateConfetti); }
+      }
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiParticles = confettiParticles.filter((p) => p.y < confettiCanvas.height + 40 && p.life > 0.02);
+        confettiParticles.forEach((p) => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.38; p.vx *= 0.985; p.rot += p.vRot; p.life -= 0.004;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.globalAlpha = Math.max(0, p.life);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+        });
+        if (confettiParticles.length > 0) requestAnimationFrame(animateConfetti);
+        else { confettiAnimating = false; confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+      }
+
+      // Navigatie
+      window.goToScreen = function (num) {
+        appState.currentScreen = num;
+        saveState();
+        document.querySelectorAll('.screen-panel').forEach((s) => s.classList.add('hidden'));
+        const target = document.getElementById(`screen-${num}`);
+        if (target) target.classList.remove('hidden');
+        document.querySelectorAll('.nav-pill').forEach((b) => b.classList.toggle('active', parseInt(b.getAttribute('data-screen'), 10) === num));
+        if (num === 2) syncTombolaUI();
+        if (num === 3) syncScreen3UI();
+        if (num === 4) syncCraftScreenWithActivePlayer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      document.querySelectorAll('.nav-pill').forEach((b) => b.addEventListener('click', () => goToScreen(parseInt(b.getAttribute('data-screen'), 10))));
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        if (!confirm('Weet je zeker dat je alle ingelogde namen, tombola-antwoorden en Wie-ben-ik kaartjes wilt wissen voor een nieuwe groep?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        appState = defaultState();
+        lastAutoCraftName = null;
+        renderLoggedPlayers();
+        syncTombolaUI();
+        syncScreen3UI();
+        syncExperimentUI();
+        goToScreen(1);
+        showToast('Alles gewist! Klaar voor een nieuwe groep Schatgravers!', '🧹');
+      });
+
+      // SCHERM 1: INLOGGEN
+      const loginInput = document.getElementById('login-name-input');
+      const loggedGrid = document.getElementById('logged-names-grid');
+      const noPlayersHint = document.getElementById('no-players-hint');
+      const loggedCount = document.getElementById('logged-count');
+      const headerActiveName = document.getElementById('header-active-name');
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = loginInput.value.trim();
+        if (!raw) { showToast('Typ eerst jouw voornaam in!', '✏️'); loginInput.focus(); return; }
+        const existing = appState.players.find((p) => p.name.toLowerCase() === raw.toLowerCase());
+        if (existing) {
+          appState.activePlayer = existing.name;
+          saveState(); renderLoggedPlayers(); loginInput.value = '';
+          showToast(`Welkom terug, ${existing.name}!`, '👋');
+          return;
+        }
+        const fruitIndex = appState.players.length % FRUIT_BADGES.length;
+        appState.players.push({ name: raw, fruitIndex });
+        appState.activePlayer = raw;
+        if (!appState.tombola.remainingNames.includes(raw)) appState.tombola.remainingNames.push(raw);
+        saveState(); renderLoggedPlayers(); loginInput.value = ''; loginInput.focus();
+        showToast(`${raw} is ingelogd!`, FRUIT_BADGES[fruitIndex].emoji);
+      });
+
+      function renderLoggedPlayers() {
+        loggedGrid.innerHTML = '';
+        loggedCount.textContent = appState.players.length;
+        noPlayersHint.classList.toggle('hidden', appState.players.length > 0);
+        if (appState.activePlayer) {
+          const obj = appState.players.find((p) => p.name === appState.activePlayer);
+          headerActiveName.textContent = `Actief: ${obj ? FRUIT_BADGES[obj.fruitIndex].emoji : '👤'} ${appState.activePlayer}`;
+        } else headerActiveName.textContent = 'Nog niemand ingelogd';
+
+        appState.players.forEach((player, idx) => {
+          const style = FRUIT_BADGES[player.fruitIndex % FRUIT_BADGES.length];
+          const isActive = player.name === appState.activePlayer;
+          const card = document.createElement('div');
+          card.className = `rounded-2xl p-3.5 border-2 cursor-pointer transition select-none flex items-center justify-between gap-2 ${
+            isActive ? `bg-gradient-to-br ${style.bg} text-white border-white shadow-lg ring-4 ring-amber-300 scale-[1.02]` : `bg-white hover:bg-amber-50 text-slate-900 ${style.border} shadow-sm`
+          }`;
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2.5 min-w-0';
+          left.innerHTML = `<span class="text-2xl shrink-0">${style.emoji}</span>`;
+          const tw = document.createElement('div');
+          tw.className = 'min-w-0';
+          const ne = document.createElement('div');
+          ne.className = 'font-display font-extrabold text-base sm:text-lg truncate';
+          ne.textContent = player.name;
+          const se = document.createElement('div');
+          se.className = `text-[11px] font-bold ${isActive ? 'text-white/90' : 'text-slate-500'}`;
+          se.textContent = isActive ? '★ Nu actief' : 'Tik om te kiezen';
+          tw.appendChild(ne); tw.appendChild(se); left.appendChild(tw);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = `w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${isActive ? 'bg-white/25 hover:bg-white/40 text-white' : 'bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600'}`;
+          del.textContent = '×';
+          del.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const rem = appState.players.splice(idx, 1)[0];
+            appState.tombola.remainingNames = appState.tombola.remainingNames.filter((n) => n !== rem.name);
+            if (appState.activePlayer === rem.name) appState.activePlayer = appState.players[0] ? appState.players[0].name : '';
+            saveState(); renderLoggedPlayers();
+          });
+
+          card.appendChild(left); card.appendChild(del);
+          card.addEventListener('click', () => {
+            appState.activePlayer = player.name; saveState(); renderLoggedPlayers();
+            showToast(`${player.name} is nu actief!`, style.emoji);
+          });
+          loggedGrid.appendChild(card);
+        });
+      }
+
+      // SCHERM 2: TOMBOLA
+      const tombolaStage = document.getElementById('tombola-stage');
+      const tombolaNoPlayers = document.getElementById('tombola-no-players');
+      const tombolaNameSpotlight = document.getElementById('tombola-name-spotlight');
+      const tombolaTagline = document.getElementById('tombola-tagline');
+      const tombolaQuestionText = document.getElementById('tombola-question-text');
+      const tombolaAnswerArea = document.getElementById('tombola-answer-area');
+      const tombolaAnswerInput = document.getElementById('tombola-answer-input');
+      const tombolaSubmittedCard = document.getElementById('tombola-submitted-card');
+      const tombolaSubmittedText = document.getElementById('tombola-submitted-text');
+      const tombolaBellLeft = document.getElementById('tombola-bell-left');
+      const tombolaBellRight = document.getElementById('tombola-bell-right');
+      const caprioolBanner = document.getElementById('capriool-banner');
+
+      function spinTombola() {
+        if (tombolaSpinning) return;
+        if (appState.players.length === 0) { tombolaNoPlayers.classList.remove('hidden'); showToast('Log eerst namen in op Scherm 1!', '🍓'); return; }
+        tombolaNoPlayers.classList.add('hidden');
+        if (appState.tombola.remainingQuestions.length === 0) {
+          appState.tombola.remainingQuestions = [0, 1, 2, 3, 4, 5];
+          showToast('Alle 6 vragen zijn geweest — nieuwe ronde gestart!', '🔄');
+        }
+        const validNames = appState.tombola.remainingNames.filter((n) => appState.players.some((p) => p.name === n));
+        appState.tombola.remainingNames = validNames.length > 0 ? validNames : appState.players.map((p) => p.name);
+
+        const qIdx = appState.tombola.remainingQuestions.splice(Math.floor(Math.random() * appState.tombola.remainingQuestions.length), 1)[0];
+        let cand = appState.tombola.remainingNames;
+        if (cand.length > 1 && appState.tombola.currentPlayerName) {
+          const flt = cand.filter((n) => n !== appState.tombola.currentPlayerName);
+          if (flt.length > 0) cand = flt;
+        }
+        const chosenName = cand[Math.floor(Math.random() * cand.length)];
+        appState.tombola.remainingNames = appState.tombola.remainingNames.filter((n) => n !== chosenName);
+
+        tombolaSpinning = true;
+        tombolaStage.classList.remove('hidden');
+        tombolaAnswerArea.classList.add('hidden');
+        tombolaSubmittedCard.classList.add('hidden');
+        tombolaAnswerInput.value = '';
+        caprioolBanner.classList.add('hidden');
+        tombolaBellLeft.classList.add('hidden');
+        tombolaBellRight.classList.add('hidden');
+        tombolaNameSpotlight.classList.remove('capriool-actief', 'pop-spotlight');
+        tombolaNameSpotlight.classList.add('tombola-spinning');
+        tombolaTagline.textContent = '🎰 De Fruit-Tombola draait... wie wordt het?!';
+
+        let ticks = 0;
+        const iv = setInterval(() => {
+          ticks++;
+          const rp = appState.players[Math.floor(Math.random() * appState.players.length)];
+          tombolaNameSpotlight.textContent = `${FRUIT_BADGES[rp.fruitIndex % FRUIT_BADGES.length].emoji} ${rp.name}`;
+          tombolaQuestionText.textContent = EXODUS_QUESTIONS[Math.floor(Math.random() * EXODUS_QUESTIONS.length)];
+          playTick(480 + ticks * 25);
+          if (ticks >= 16) {
+            clearInterval(iv);
+            tombolaSpinning = false;
+            tombolaNameSpotlight.classList.remove('tombola-spinning');
+            void tombolaNameSpotlight.offsetWidth;
+            tombolaNameSpotlight.classList.add('pop-spotlight');
+            appState.tombola.currentPlayerName = chosenName;
+            appState.tombola.currentQuestionIdx = qIdx;
+            appState.tombola.submittedAnswer = '';
+            appState.tombola.isCorrect = false;
+            saveState(); syncTombolaUI(); playTick(980);
+          }
+        }, 85);
+      }
+      document.getElementById('btn-spin-tombola').addEventListener('click', spinTombola);
+      document.getElementById('btn-next-tombola').addEventListener('click', spinTombola);
+
+      function saveTombolaLogEntry(ans, correct) {
+        if (appState.tombola.currentQuestionIdx === null || !appState.tombola.currentPlayerName) return;
+        const qText = EXODUS_QUESTIONS[appState.tombola.currentQuestionIdx];
+        const last = appState.tombola.log[0];
+        if (last && last.name === appState.tombola.currentPlayerName && last.question === qText) {
+          last.answer = ans; last.correct = correct;
+        } else {
+          appState.tombola.log.unshift({ name: appState.tombola.currentPlayerName, question: qText, answer: ans, correct });
+        }
+      }
+      document.getElementById('btn-submit-answer').addEventListener('click', () => {
+        const val = tombolaAnswerInput.value.trim();
+        if (!val) { showToast('Typ eerst een antwoord in!', '✏️'); tombolaAnswerInput.focus(); return; }
+        appState.tombola.submittedAnswer = val;
+        saveTombolaLogEntry(val, appState.tombola.isCorrect);
+        saveState(); syncTombolaUI(); showToast('Antwoord opgeslagen!', '📩');
+      });
+      document.getElementById('btn-leader-correct').addEventListener('click', () => {
+        if (!appState.tombola.currentPlayerName) return;
+        const typed = tombolaAnswerInput.value.trim();
+        if (typed && !appState.tombola.submittedAnswer) appState.tombola.submittedAnswer = typed;
+        appState.tombola.isCorrect = true;
+        saveTombolaLogEntry(appState.tombola.submittedAnswer || '(Mondeling goed beantwoord!)', true);
+        saveState(); syncTombolaUI();
+        tombolaNameSpotlight.classList.remove('capriool-actief', 'pop-spotlight');
+        void tombolaNameSpotlight.offsetWidth;
+        tombolaNameSpotlight.classList.add('capriool-actief');
+        tombolaBellLeft.classList.remove('hidden');
+        tombolaBellRight.classList.remove('hidden');
+        caprioolBanner.classList.remove('hidden');
+        playToetersEnBellen();
+        launchConfetti(180);
+        showToast(`CAPRIOOL! ${appState.tombola.currentPlayerName} heeft het goed!!`, '🎉');
+      });
+
+      function syncTombolaUI() {
+        document.getElementById('tombola-progress').textContent = `Vragen over: ${appState.tombola.remainingQuestions.length} / ${EXODUS_QUESTIONS.length}`;
+        tombolaNoPlayers.classList.toggle('hidden', appState.players.length > 0);
+        document.getElementById('btn-spin-text').textContent = appState.tombola.currentPlayerName === null ? 'Draai de Tombola! (Naam & Vraag)' : 'Draai opnieuw / Volgende beurt';
+        if (appState.tombola.currentPlayerName && appState.tombola.currentQuestionIdx !== null) {
+          tombolaStage.classList.remove('hidden');
+          tombolaAnswerArea.classList.remove('hidden');
+          const pObj = appState.players.find((p) => p.name === appState.tombola.currentPlayerName);
+          const emoji = pObj ? FRUIT_BADGES[pObj.fruitIndex % FRUIT_BADGES.length].emoji : '🍍';
+          tombolaTagline.textContent = SPOTLIGHT_INTROS[appState.tombola.currentQuestionIdx % SPOTLIGHT_INTROS.length];
+          tombolaNameSpotlight.textContent = `${emoji} ${appState.tombola.currentPlayerName}!`;
+          tombolaQuestionText.textContent = EXODUS_QUESTIONS[appState.tombola.currentQuestionIdx];
+          tombolaSubmittedCard.classList.toggle('hidden', !appState.tombola.submittedAnswer);
+          tombolaSubmittedText.textContent = appState.tombola.submittedAnswer || '';
+          tombolaBellLeft.classList.toggle('hidden', !appState.tombola.isCorrect);
+          tombolaBellRight.classList.toggle('hidden', !appState.tombola.isCorrect);
+          caprioolBanner.classList.toggle('hidden', !appState.tombola.isCorrect);
+        }
+        const logWrap = document.getElementById('tombola-log-wrapper'), logList = document.getElementById('tombola-log-list');
+        logWrap.classList.toggle('hidden', appState.tombola.log.length === 0);
+        logList.innerHTML = '';
+        appState.tombola.log.forEach((entry) => {
+          const row = document.createElement('div');
+          row.className = 'bg-white rounded-2xl p-3.5 border-2 border-amber-200 flex flex-wrap items-center justify-between gap-2 text-sm';
+          const left = document.createElement('div');
+          const nb = document.createElement('span'); nb.className = 'font-extrabold text-pink-600 mr-2'; nb.textContent = entry.name;
+          const qs = document.createElement('span'); qs.className = 'font-bold text-slate-700'; qs.textContent = entry.question;
+          const ad = document.createElement('div'); ad.className = 'text-slate-600 mt-0.5'; ad.textContent = `Antwoord: ${entry.answer}`;
+          left.appendChild(nb); left.appendChild(qs); left.appendChild(ad);
+          const sb = document.createElement('span');
+          sb.className = entry.correct ? 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs' : 'px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-bold text-xs';
+          sb.textContent = entry.correct ? '✅ Correct! 🎺🔔' : 'Ingevuld';
+          row.appendChild(left); row.appendChild(sb);
+          logList.appendChild(row);
+        });
+      }
+
+      // SCHERM 3: WIE BEN IK? FORMULIER + RAAD-SPEL
+      const qContainer = document.getElementById('questions-container');
+      S3_QUESTIONS.forEach((q, i) => {
+        const idx = i + 1;
+        const card = document.createElement('div');
+        card.className = `question-card fruit-card rounded-3xl p-5 sm:p-6 border-2 ${q.border}`;
+        card.setAttribute('data-index', String(idx));
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label for="q${idx}" class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-${q.color} text-white text-xs font-extrabold">${idx}</span>
+              <span>${q.label}</span>
+            </label>
+            <span class="lie-badge hidden items-center gap-1 px-2.5 py-1 rounded-full bg-orange-500 text-white text-xs font-bold shadow-sm">🤫 Leugentje!</span>
+          </div>
+          <textarea id="q${idx}" name="q${idx}" rows="2" required class="mt-1 w-full rounded-2xl border-2 border-slate-200 bg-amber-50/40 px-4 py-3 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:border-${q.color} focus:bg-white transition resize-y"></textarea>
+          <div class="mt-3 flex justify-end">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-orange-50 hover:border-orange-300 transition text-xs sm:text-sm font-bold text-slate-700">
+              <input type="radio" name="lieIndex" value="${idx}" class="w-4 h-4 accent-orange-500 cursor-pointer" />
+              <span>Dit is mijn leugentje</span>
+            </label>
+          </div>`;
+        card.querySelector('textarea').placeholder = q.ph;
+        qContainer.appendChild(card);
+      });
+
+      const s3FormView = document.getElementById('s3-form-view');
+      const s3GuessView = document.getElementById('s3-guess-view');
+      const tabS3Form = document.getElementById('tab-s3-form');
+      const tabS3Guess = document.getElementById('tab-s3-guess');
+      const s3PlayerPicker = document.getElementById('s3-player-picker');
+      const s3PlayerPickerList = document.getElementById('s3-player-picker-list');
+      const gameForm = document.getElementById('game-form');
+      const playerNameHidden = document.getElementById('player-name');
+      const errorBanner = document.getElementById('error-banner');
+      const errorMessage = document.getElementById('error-message');
+      const resultView = document.getElementById('result-view');
+      const anonPreview = document.getElementById('anon-preview');
+      const anonPreviewList = document.getElementById('anon-preview-list');
+
+      window.switchS3Tab = function (tab) {
+        const isForm = tab === 'form';
+        s3FormView.classList.toggle('hidden', !isForm);
+        s3GuessView.classList.toggle('hidden', isForm);
+        tabS3Form.className = isForm
+          ? 'push-btn px-5 py-2.5 rounded-2xl bg-pink-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#be123c]'
+          : 'push-btn px-5 py-2.5 rounded-2xl bg-white text-slate-700 border-2 border-pink-300 font-extrabold text-sm sm:text-base shadow-[0_4px_0_#f472b6]';
+        tabS3Guess.className = !isForm
+          ? 'push-btn px-5 py-2.5 rounded-2xl bg-purple-600 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#581c87]'
+          : 'push-btn px-5 py-2.5 rounded-2xl bg-white text-slate-700 border-2 border-purple-300 font-extrabold text-sm sm:text-base shadow-[0_4px_0_#c084fc]';
+        if (!isForm) renderGuessBoard();
+      };
+      tabS3Form.addEventListener('click', () => switchS3Tab('form'));
+      tabS3Guess.addEventListener('click', () => switchS3Tab('guess'));
+      document.getElementById('btn-go-guess-board').addEventListener('click', () => switchS3Tab('guess'));
+
+      document.getElementById('btn-s3-switch-player').addEventListener('click', () => {
+        s3PlayerPicker.classList.toggle('hidden');
+        renderS3PlayerPicker();
+      });
+
+      function renderS3PlayerPicker() {
+        s3PlayerPickerList.innerHTML = '';
+        if (appState.players.length === 0) {
+          s3PlayerPickerList.innerHTML = '<span class="text-xs font-bold text-rose-700">Nog geen namen ingelogd op Scherm 1.</span>';
+          return;
+        }
+        appState.players.forEach((p) => {
+          const done = appState.submissions.some((s) => s.ownerName === p.name);
+          const emoji = FRUIT_BADGES[p.fruitIndex % FRUIT_BADGES.length].emoji;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold transition ${done ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-white hover:bg-amber-50 border-amber-300 text-slate-900'}`;
+          b.textContent = `${emoji} ${p.name}${done ? ' ✅' : ''}`;
+          b.addEventListener('click', () => {
+            appState.activePlayer = p.name; playerNameHidden.value = p.name;
+            saveState(); renderLoggedPlayers(); s3PlayerPicker.classList.add('hidden');
+            showToast('Geheime speler gekoppeld (naam blijft verborgen!)', '🔒');
+          });
+          s3PlayerPickerList.appendChild(b);
+        });
+      }
+
+      function syncScreen3UI() {
+        playerNameHidden.value = appState.activePlayer || '';
+        document.getElementById('s3-cards-count').textContent = appState.submissions.length;
+        renderS3PlayerPicker();
+        renderGuessBoard();
+      }
+
+      document.querySelectorAll('input[name="lieIndex"]').forEach((r) => r.addEventListener('change', updateLieHighlight));
+      function updateLieHighlight() {
+        const sel = document.querySelector('input[name="lieIndex"]:checked');
+        const val = sel ? sel.value : null;
+        document.querySelectorAll('.question-card').forEach((card) => {
+          const match = card.getAttribute('data-index') === val;
+          card.classList.toggle('is-lie', match);
+          const badge = card.querySelector('.lie-badge');
+          badge.classList.toggle('hidden', !match);
+          badge.classList.toggle('inline-flex', match);
+        });
+      }
+
+      gameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorBanner.classList.add('hidden');
+        const name = (playerNameHidden.value || appState.activePlayer || '').trim();
+        const answers = [1, 2, 3, 4, 5].map((i) => document.getElementById(`q${i}`).value.trim());
+        const lieRadio = document.querySelector('input[name="lieIndex"]:checked');
+
+        if (!name) { showError('Er is nog geen speler ingelogd! Log eerst in op Scherm 1 of klik hierboven op "Wissel speler (privé)".'); return; }
+        const emptyIdx = answers.findIndex((a) => !a);
+        if (emptyIdx !== -1) {
+          showError(`Vul eerst vraag ${emptyIdx + 1} in: "${S3_QUESTIONS[emptyIdx].label}".`);
+          document.getElementById(`q${emptyIdx + 1}`).focus();
+          return;
+        }
+        if (!lieRadio) { showError('Markeer bij precies één vraag "Dit is mijn leugentje".'); return; }
+
+        const lieIndex = parseInt(lieRadio.value, 10);
+        const existingIdx = appState.submissions.findIndex((s) => s.ownerName === name);
+        const id = existingIdx !== -1 ? appState.submissions[existingIdx].id : `sub_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        currentSubmission = { id, ownerName: name, answers, lieIndex };
+
+        if (existingIdx !== -1) appState.submissions[existingIdx] = currentSubmission;
+        else {
+          appState.submissions.push(currentSubmission);
+          appState.shuffledOrder.push(id);
+          appState.shuffledOrder.sort(() => Math.random() - 0.5);
+        }
+        appState.revealed = false;
+        saveState();
+        document.getElementById('s3-cards-count').textContent = appState.submissions.length;
+
+        anonPreviewList.innerHTML = '';
+        currentSubmission.answers.forEach((ans, i) => {
+          const li = document.createElement('li');
+          li.className = 'bg-white p-3 rounded-xl border border-amber-200 shadow-sm';
+          const ls = document.createElement('span'); ls.className = 'font-bold text-slate-600 block text-xs mb-0.5'; ls.textContent = S3_QUESTIONS[i].label;
+          const as = document.createElement('span'); as.className = 'text-slate-900 font-semibold'; as.textContent = ans;
+          li.appendChild(ls); li.appendChild(as); anonPreviewList.appendChild(li);
+        });
+        anonPreview.classList.add('hidden');
+        document.getElementById('toggle-preview-text').textContent = 'Toon anonieme spelkaart';
+        document.getElementById('toggle-preview-icon').classList.remove('rotate-180');
+        gameForm.classList.add('hidden');
+        resultView.classList.remove('hidden');
+        showToast('Spelkaart opgeslagen!', '🕵️');
+      });
+
+      function showError(msg) {
+        errorMessage.textContent = msg;
+        errorBanner.classList.remove('hidden');
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      document.getElementById('btn-copy-secret').addEventListener('click', () => {
+        if (!currentSubmission) return;
+        const lines = [`🔒 GEHEIM SPELLEIDER-OVERZICHT — Wie ben ik?`, `Speler: ${currentSubmission.ownerName}`, ``];
+        currentSubmission.answers.forEach((ans, i) => lines.push(`${i + 1}. ${S3_QUESTIONS[i].label}:\n   "${ans}"${i + 1 === currentSubmission.lieIndex ? '  [👈 LEUGENTJE!]' : ''}`));
+        copyToClipboard(lines.join('\n'), 'Spelleider-overzicht gekopieerd!');
+      });
+      document.getElementById('btn-copy-anon').addEventListener('click', () => {
+        if (!currentSubmission) return;
+        const lines = [`🕵️ WIE BEN IK? — Anonieme spelkaart`, `(Eén van deze 5 antwoorden is een leugentje!)`, ``];
+        currentSubmission.answers.forEach((ans, i) => lines.push(`${i + 1}. ${S3_QUESTIONS[i].label}:\n   "${ans}"`));
+        copyToClipboard(lines.join('\n'), 'Anonieme spelkaart gekopieerd!');
+      });
+      function copyToClipboard(text, msg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast(msg, '✅');
+        } catch (e) { showToast('Kopiëren mislukt.', '⚠️'); }
+      }
+      document.getElementById('btn-toggle-preview').addEventListener('click', () => {
+        const hidden = anonPreview.classList.toggle('hidden');
+        document.getElementById('toggle-preview-text').textContent = hidden ? 'Toon anonieme spelkaart' : 'Verberg anonieme spelkaart';
+        document.getElementById('toggle-preview-icon').classList.toggle('rotate-180', !hidden);
+      });
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        gameForm.reset(); currentSubmission = null; errorBanner.classList.add('hidden'); updateLieHighlight();
+        resultView.classList.add('hidden'); gameForm.classList.remove('hidden');
+        s3PlayerPicker.classList.remove('hidden'); renderS3PlayerPicker();
+      });
+
+      // Raad-Spel Board
+      function getAllParticipantNames() {
+        const s = new Set();
+        appState.players.forEach((p) => s.add(p.name));
+        appState.submissions.forEach((sub) => s.add(sub.ownerName));
+        return Array.from(s);
+      }
+      function getOrderedSubmissions() {
+        const byId = new Map(appState.submissions.map((s) => [s.id, s]));
+        const out = [];
+        appState.shuffledOrder.forEach((id) => { if (byId.has(id)) { out.push(byId.get(id)); byId.delete(id); } });
+        byId.forEach((s) => out.push(s));
+        return out;
+      }
+      function countCorrect(sub) {
+        return Object.values(appState.guesses[sub.id] || {}).filter((g) => g === sub.ownerName).length;
+      }
+
+      function renderGuessBoard() {
+        const subs = getOrderedSubmissions();
+        const grid = document.getElementById('s3-cards-grid');
+        const btnRev = document.getElementById('btn-reveal-names');
+        const btnHide = document.getElementById('btn-hide-names');
+        const fameBox = document.getElementById('s3-fame-scoreboard');
+        document.getElementById('s3-cards-count').textContent = subs.length;
+        document.getElementById('s3-empty-board').classList.toggle('hidden', subs.length > 0);
+        btnRev.classList.toggle('hidden', appState.revealed || subs.length === 0);
+        btnHide.classList.toggle('hidden', !appState.revealed || subs.length === 0);
+        fameBox.classList.toggle('hidden', !appState.revealed || subs.length === 0);
+        grid.innerHTML = '';
+        if (subs.length === 0) return;
+
+        const allNames = getAllParticipantNames();
+        const colors = ['border-pink-300', 'border-orange-300', 'border-teal-300', 'border-lime-400', 'border-purple-300', 'border-sky-300'];
+        const fruits = ['🍉', '🍍', '🥝', '🍓', '🍇', '🍋', '🍊', '🫐'];
+
+        subs.forEach((sub, idx) => {
+          if (!appState.guesses[sub.id]) appState.guesses[sub.id] = {};
+          const cg = appState.guesses[sub.id];
+          const card = document.createElement('article');
+          card.className = `fruit-card rounded-3xl p-5 sm:p-6 border-4 ${colors[idx % colors.length]} space-y-4`;
+
+          const head = document.createElement('div');
+          head.className = 'flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-slate-100';
+          const tw = document.createElement('div');
+          tw.className = 'flex items-center gap-2';
+          tw.innerHTML = `<span class="text-2xl">${fruits[idx % fruits.length]}</span>`;
+          const th = document.createElement('h3');
+          th.className = 'font-display text-xl font-extrabold text-slate-900';
+          th.textContent = appState.revealed ? `Formulier #${idx + 1} — Van ${sub.ownerName}!` : `Vrolijk Formulier #${idx + 1}`;
+          tw.appendChild(th); head.appendChild(tw);
+
+          const badge = document.createElement('span');
+          if (appState.revealed) {
+            const tot = Object.values(cg).filter((v) => v && v.trim() !== '').length;
+            badge.className = 'px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold';
+            badge.textContent = `🎉 ${sub.ownerName} • ${countCorrect(sub)}/${tot}x goed geraden!`;
+          } else {
+            badge.className = 'px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold';
+            badge.textContent = '❓ Wie is dit?';
+          }
+          head.appendChild(badge);
+          card.appendChild(head);
+
+          const aList = document.createElement('div');
+          aList.className = 'space-y-2.5';
+          sub.answers.forEach((ans, qIdx) => {
+            const isLie = appState.revealed && (qIdx + 1 === sub.lieIndex);
+            const r = document.createElement('div');
+            r.className = isLie ? 'p-3 rounded-2xl bg-orange-50 border-2 border-orange-400' : 'p-3 rounded-2xl bg-slate-50 border border-slate-200';
+            const qh = document.createElement('div'); qh.className = 'flex items-center justify-between gap-2 mb-0.5';
+            const ql = document.createElement('span'); ql.className = 'text-xs font-bold text-slate-500'; ql.textContent = `${qIdx + 1}. ${S3_QUESTIONS[qIdx].label}`;
+            qh.appendChild(ql);
+            if (isLie) {
+              const lt = document.createElement('span'); lt.className = 'px-2 py-0.5 rounded-full bg-orange-500 text-white text-[11px] font-extrabold'; lt.textContent = '🤫 LEUGENTJE!';
+              qh.appendChild(lt);
+            }
+            const at = document.createElement('div'); at.className = 'text-sm sm:text-base font-bold text-slate-900'; at.textContent = ans;
+            r.appendChild(qh); r.appendChild(at); aList.appendChild(r);
+          });
+          card.appendChild(aList);
+
+          const gBox = document.createElement('div');
+          gBox.className = 'bg-amber-50/70 rounded-2xl p-4 border-2 border-amber-200 space-y-2.5';
+          const gt = document.createElement('div'); gt.className = 'text-xs font-extrabold uppercase tracking-wider text-amber-900';
+          gt.textContent = '✍️ Elk kind noteert hier wie zij denken dat dit formulier is:';
+          gBox.appendChild(gt);
+
+          allNames.forEach((guesser) => {
+            const gr = document.createElement('div');
+            gr.className = 'flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-amber-200';
+            const gl = document.createElement('span'); gl.className = 'text-sm font-bold text-slate-800'; gl.textContent = `${guesser} denkt:`;
+            const rs = document.createElement('div'); rs.className = 'flex items-center gap-2';
+            const sel = document.createElement('select');
+            sel.disabled = appState.revealed;
+            sel.className = 'rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-pink-500';
+            const o0 = document.createElement('option'); o0.value = ''; o0.textContent = '-- Kies een naam --'; sel.appendChild(o0);
+            allNames.forEach((cand) => {
+              const op = document.createElement('option'); op.value = cand; op.textContent = cand;
+              if (cg[guesser] === cand) op.selected = true;
+              sel.appendChild(op);
+            });
+            sel.addEventListener('change', () => {
+              if (!appState.guesses[sub.id]) appState.guesses[sub.id] = {};
+              appState.guesses[sub.id][guesser] = sel.value;
+              saveState();
+            });
+            rs.appendChild(sel);
+
+            if (appState.revealed) {
+              const chosen = cg[guesser] || '';
+              const ri = document.createElement('span'); ri.className = 'text-sm font-extrabold';
+              if (!chosen) ri.textContent = '➖';
+              else if (chosen === sub.ownerName) { ri.textContent = '✅ Goed!'; ri.className += ' text-emerald-600'; }
+              else { ri.textContent = '❌ Mis'; ri.className += ' text-rose-600'; }
+              rs.appendChild(ri);
+            }
+            gr.appendChild(gl); gr.appendChild(rs); gBox.appendChild(gr);
+          });
+          card.appendChild(gBox);
+          grid.appendChild(card);
+        });
+
+        if (appState.revealed) renderFameScoreboard(subs);
+      }
+
+      function renderFameScoreboard(subs) {
+        const list = document.getElementById('s3-fame-list');
+        list.innerHTML = '';
+        const stats = subs.map((sub) => {
+          const cg = appState.guesses[sub.id] || {};
+          const total = Object.values(cg).filter((v) => v && v.trim() !== '').length;
+          const correct = countCorrect(sub);
+          const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+          return { ownerName: sub.ownerName, correct, total, pct };
+        }).sort((a, b) => b.correct - a.correct || b.pct - a.pct);
+
+        stats.forEach((item, idx) => {
+          const po = appState.players.find((p) => p.name === item.ownerName);
+          const emoji = po ? FRUIT_BADGES[po.fruitIndex % FRUIT_BADGES.length].emoji : '🍓';
+          let title = '👻 Totale Undercover-Ninja!';
+          if (item.total === 0) title = '🤷 Nog geen gokjes ingevuld!';
+          else if (item.pct === 100) title = '🌟 Mega-Bekend! Iedereen kent jou!';
+          else if (item.pct >= 65) title = '🍍 Superbekend Fruitstuk!';
+          else if (item.pct >= 35) title = '🕵️ Half-herkend met geheimen!';
+          else if (item.pct > 0) title = '🥷 Lekker Mysterieus!';
+
+          const box = document.createElement('div');
+          box.className = 'bg-white rounded-2xl p-4 border-2 border-amber-200 shadow-sm space-y-2';
+          const top = document.createElement('div'); top.className = 'flex items-center justify-between gap-2';
+          const nw = document.createElement('div'); nw.className = 'font-display font-extrabold text-lg text-slate-900';
+          nw.textContent = `${idx === 0 && item.correct > 0 ? '👑 ' : ''}${emoji} ${item.ownerName}`;
+          const sb = document.createElement('span'); sb.className = 'px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold';
+          sb.textContent = `${item.correct} / ${item.total} keer correct (${item.pct}%)`;
+          top.appendChild(nw); top.appendChild(sb);
+          const barBg = document.createElement('div'); barBg.className = 'w-full h-3 rounded-full bg-slate-100 overflow-hidden';
+          barBg.innerHTML = `<div class="h-full bg-gradient-to-r from-pink-500 via-orange-400 to-yellow-400 transition-all duration-500" style="width:${item.pct}%"></div>`;
+          const subT = document.createElement('div'); subT.className = 'text-xs font-bold text-slate-600'; subT.textContent = title;
+          box.appendChild(top); box.appendChild(barBg); box.appendChild(subT);
+          list.appendChild(box);
+        });
+      }
+
+      document.getElementById('btn-reveal-names').addEventListener('click', () => {
+        if (appState.submissions.length === 0) return;
+        appState.revealed = true; saveState(); renderGuessBoard();
+        playToetersEnBellen(); launchConfetti(140);
+        showToast('Alle namen zijn onthuld! Bekijk hoe bekend elke naam is!', '🔓');
+        document.getElementById('s3-fame-scoreboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('btn-hide-names').addEventListener('click', () => {
+        appState.revealed = false; saveState(); renderGuessBoard();
+        showToast('Namen weer verborgen!', '🙈');
+      });
+
+      // SCHERM 4: KNUTSELPAGINA (VERSIER JE NAAM!)
+      const canvas = document.getElementById('nameCanvas');
+      const ctx = canvas.getContext('2d');
+      const nameInput = document.getElementById('nameInput');
+      const modeBadge = document.getElementById('modeBadge');
+      const ALL_BGS = ['pastel', 'confetti', 'stars', 'rainbow', 'grid'];
+      const ALL_FONTS = ['Baloo 2', 'Pacifico', 'Bungee', 'Press Start 2P'];
+      const ALL_EFFECTS = ['rainbow', 'neon', '3d', 'wave'];
+      const ALL_EMOJIS = ['⭐', '💖', '👑', '⚡', '🎉', '🌈', '🦄', '🐶', '🐱', '🚀', '🍭', '🔥'];
+      const BRUSH_COLORS = [
+        { hex: '#ec4899', cls: 'bg-pink-500', label: 'Roze stift' },
+        { hex: '#f59e0b', cls: 'bg-amber-500', label: 'Oranje stift' },
+        { hex: '#10b981', cls: 'bg-emerald-500', label: 'Groene stift' },
+        { hex: '#3b82f6', cls: 'bg-blue-500', label: 'Blauwe stift' },
+        { hex: '#8b5cf6', cls: 'bg-violet-500', label: 'Paarse stift' },
+        { hex: '#ffffff', cls: 'bg-white', label: 'Witte stift' },
+      ];
+
+      // Bouw stickers & penseelkleuren op
+      const stickerBox = document.getElementById('stickerButtons');
+      ALL_EMOJIS.forEach((em) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-emoji', em);
+        b.className = 'pill-btn rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-2xl sm:text-3xl py-2.5 flex items-center justify-center';
+        b.textContent = em;
+        stickerBox.appendChild(b);
+      });
+      const brushBox = document.getElementById('brushColors');
+      BRUSH_COLORS.forEach((col, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-color', col.hex);
+        b.setAttribute('aria-label', col.label);
+        b.className = `w-8 h-8 rounded-full ${col.cls} ${i === 0 ? 'border-4 border-white ring-2 ring-slate-800' : 'border-2 border-slate-300 ring-1 ring-slate-300'} shadow-sm transition transform active:scale-90`;
+        brushBox.appendChild(b);
+      });
+
+      const craftState = {
+        text: 'Schatgraver', bg: 'pastel', font: 'Baloo 2', effect: 'rainbow', border: true,
+        mode: 'move', brushColor: '#ec4899',
+        stickers: [
+          { emoji: '⭐', x: 160, y: 140, size: 68, rot: -0.2 },
+          { emoji: '👑', x: 500, y: 105, size: 74, rot: 0.05 },
+          { emoji: '💖', x: 840, y: 375, size: 68, rot: 0.2 },
+        ],
+        strokes: [], history: [],
+      };
+      const bgSeed = {
+        confetti: Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width, y: Math.random() * canvas.height, w: 10 + Math.random() * 14, h: 6 + Math.random() * 8,
+          angle: Math.random() * Math.PI, color: ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#ec4899'][Math.floor(Math.random() * 6)],
+        })),
+        stars: Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 1 + Math.random() * 3.2, alpha: 0.4 + Math.random() * 0.6,
+        })),
+      };
+      let draggingStickerIndex = -1, dragOffsetX = 0, dragOffsetY = 0, isDrawing = false, currentStroke = null;
+
+      function syncCraftScreenWithActivePlayer() {
+        const active = appState.activePlayer || (appState.players[0] ? appState.players[0].name : '');
+        if (active && active !== lastAutoCraftName) {
+          lastAutoCraftName = active; nameInput.value = active; craftState.text = active;
+        } else if (!nameInput.value) {
+          nameInput.value = active || 'Jouw naam'; craftState.text = nameInput.value;
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderCraftCanvas);
+        renderCraftCanvas();
+      }
+
+      function drawBackground() {
+        const w = canvas.width, h = canvas.height;
+        ctx.save();
+        if (craftState.bg === 'pastel') {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#fde68a'); g.addColorStop(0.5, '#fbcfe8'); g.addColorStop(1, '#bae6fd');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          for (let x = 40; x < w; x += 80) for (let y = 40; y < h; y += 80) { ctx.beginPath(); ctx.arc(x + ((y / 80) % 2) * 40, y, 8, 0, Math.PI * 2); ctx.fill(); }
+        } else if (craftState.bg === 'confetti') {
+          ctx.fillStyle = '#fffbeb'; ctx.fillRect(0, 0, w, h);
+          bgSeed.confetti.forEach((c) => { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.angle); ctx.fillStyle = c.color; ctx.globalAlpha = 0.85; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore(); });
+        } else if (craftState.bg === 'stars') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#0f172a'); g.addColorStop(0.6, '#1e1b4b'); g.addColorStop(1, '#312e81');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          bgSeed.stars.forEach((s) => { ctx.fillStyle = `rgba(254, 240, 138, ${s.alpha})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); });
+        } else if (craftState.bg === 'rainbow') {
+          const cols = ['#ff6b6b', '#fbbf24', '#34d399', '#38bdf8', '#a78bfa', '#f472b6'], sh = h / cols.length;
+          cols.forEach((col, i) => { ctx.fillStyle = col; ctx.globalAlpha = 0.88; ctx.fillRect(0, i * sh, w, sh + 2); });
+        } else if (craftState.bg === 'grid') {
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 2;
+          for (let x = 0; x <= w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y <= h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+          ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(85, 0); ctx.lineTo(85, h); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function renderCraftCanvas() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        drawBackground();
+        if (craftState.border) {
+          ctx.save(); ctx.strokeStyle = craftState.bg === 'stars' ? '#fde047' : '#ffffff';
+          ctx.lineWidth = 14; ctx.setLineDash([28, 18]); ctx.lineCap = 'round'; ctx.strokeRect(22, 22, w - 44, h - 44); ctx.restore();
+        }
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        craftState.strokes.forEach((st) => {
+          if (st.points.length < 2) return;
+          ctx.strokeStyle = st.color; ctx.lineWidth = st.size;
+          ctx.beginPath(); ctx.moveTo(st.points[0].x, st.points[0].y);
+          for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Naamtekst
+        const text = (craftState.text || '').trim() || 'Jouw naam', cx = w / 2, cy = h / 2 + 10;
+        let fontSize = craftState.font === 'Press Start 2P' ? 76 : 138;
+        ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        while (fontSize > 32) {
+          ctx.font = `800 ${fontSize}px "${craftState.font}", sans-serif`;
+          if (ctx.measureText(text).width < w - 160) break;
+          fontSize -= 6;
+        }
+        if (craftState.effect === 'wave') {
+          const chars = Array.from(text), widths = chars.map((c) => ctx.measureText(c).width);
+          let curX = cx - widths.reduce((a, b) => a + b, 0) / 2;
+          const cols = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'];
+          chars.forEach((ch, i) => {
+            const px = curX + widths[i] / 2, py = cy + Math.sin(i * 0.9) * 24;
+            ctx.lineWidth = Math.max(8, fontSize * 0.12); ctx.strokeStyle = '#ffffff'; ctx.lineJoin = 'round'; ctx.strokeText(ch, px, py);
+            ctx.fillStyle = cols[i % cols.length]; ctx.fillText(ch, px, py); curX += widths[i];
+          });
+        } else if (craftState.effect === 'neon') {
+          const dark = craftState.bg === 'stars';
+          ctx.shadowColor = dark ? '#38bdf8' : '#ec4899'; ctx.shadowBlur = 32; ctx.lineWidth = 10; ctx.strokeStyle = dark ? '#7dd3fc' : '#f472b6'; ctx.strokeText(text, cx, cy);
+          ctx.shadowBlur = 14; ctx.fillStyle = '#ffffff'; ctx.fillText(text, cx, cy);
+        } else if (craftState.effect === '3d') {
+          const depth = Math.max(8, Math.round(fontSize * 0.09));
+          for (let i = depth; i >= 1; i--) { ctx.fillStyle = i % 2 === 0 ? '#312e81' : '#4338ca'; ctx.fillText(text, cx + i, cy + i); }
+          ctx.lineWidth = Math.max(6, fontSize * 0.07); ctx.strokeStyle = '#ffffff'; ctx.lineJoin = 'round'; ctx.strokeText(text, cx, cy);
+          const g = ctx.createLinearGradient(0, cy - fontSize / 2, 0, cy + fontSize / 2); g.addColorStop(0, '#fde047'); g.addColorStop(1, '#f97316');
+          ctx.fillStyle = g; ctx.fillText(text, cx, cy);
+        } else {
+          const grad = ctx.createLinearGradient(cx - 280, cy, cx + 280, cy);
+          grad.addColorStop(0, '#ef4444'); grad.addColorStop(0.25, '#f59e0b'); grad.addColorStop(0.5, '#10b981'); grad.addColorStop(0.75, '#3b82f6'); grad.addColorStop(1, '#a855f7');
+          ctx.lineWidth = Math.max(10, fontSize * 0.14); ctx.strokeStyle = '#ffffff'; ctx.lineJoin = 'round';
+          ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6; ctx.strokeText(text, cx, cy);
+          ctx.shadowColor = 'transparent'; ctx.fillStyle = grad; ctx.fillText(text, cx, cy);
+        }
+        ctx.restore();
+
+        craftState.stickers.forEach((st) => {
+          ctx.save(); ctx.translate(st.x, st.y); ctx.rotate(st.rot || 0);
+          ctx.font = `${st.size}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+          ctx.fillText(st.emoji, 0, 0); ctx.restore();
+        });
+      }
+
+      function getCanvasCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+      }
+      function handleCraftStart(e) {
+        e.preventDefault(); const pos = getCanvasCoords(e);
+        if (craftState.mode === 'draw') {
+          isDrawing = true; currentStroke = { color: craftState.brushColor, size: 12, points: [pos] };
+          craftState.strokes.push(currentStroke); craftState.history.push('stroke'); renderCraftCanvas(); return;
+        }
+        for (let i = craftState.stickers.length - 1; i >= 0; i--) {
+          const st = craftState.stickers[i], dx = pos.x - st.x, dy = pos.y - st.y;
+          if (Math.hypot(dx, dy) < st.size * 0.65) { draggingStickerIndex = i; dragOffsetX = dx; dragOffsetY = dy; canvas.classList.add('dragging'); break; }
+        }
+      }
+      function handleCraftMove(e) {
+        if (craftState.mode === 'draw' && isDrawing && currentStroke) { e.preventDefault(); currentStroke.points.push(getCanvasCoords(e)); renderCraftCanvas(); return; }
+        if (draggingStickerIndex !== -1) {
+          e.preventDefault(); const pos = getCanvasCoords(e), st = craftState.stickers[draggingStickerIndex];
+          st.x = Math.max(30, Math.min(canvas.width - 30, pos.x - dragOffsetX));
+          st.y = Math.max(30, Math.min(canvas.height - 30, pos.y - dragOffsetY));
+          renderCraftCanvas();
+        }
+      }
+      function handleCraftEnd() { isDrawing = false; currentStroke = null; draggingStickerIndex = -1; canvas.classList.remove('dragging'); }
+
+      canvas.addEventListener('mousedown', handleCraftStart);
+      canvas.addEventListener('mousemove', handleCraftMove);
+      window.addEventListener('mouseup', handleCraftEnd);
+      canvas.addEventListener('touchstart', handleCraftStart, { passive: false });
+      canvas.addEventListener('touchmove', handleCraftMove, { passive: false });
+      window.addEventListener('touchend', handleCraftEnd);
+
+      function setActiveButton(groupId, attr, val) {
+        document.querySelectorAll(`#${groupId} button`).forEach((b) => b.classList.toggle('active', b.getAttribute(attr) === val));
+      }
+      function updateModeUI() {
+        const isDraw = craftState.mode === 'draw';
+        document.getElementById('btnModeMove').classList.toggle('active', !isDraw);
+        document.getElementById('btnModeDraw').classList.toggle('active', isDraw);
+        canvas.classList.toggle('draw-mode', isDraw);
+        modeBadge.innerHTML = isDraw ? '<span>✏️</span><span>Teken-stift aan</span>' : '<span>✋</span><span>Sleep stickers rond</span>';
+      }
+
+      nameInput.addEventListener('input', () => { craftState.text = nameInput.value; renderCraftCanvas(); });
+      document.querySelectorAll('#bgButtons button[data-bg]').forEach((b) => b.addEventListener('click', () => { craftState.bg = b.getAttribute('data-bg'); setActiveButton('bgButtons', 'data-bg', craftState.bg); renderCraftCanvas(); }));
+      document.getElementById('btnToggleBorder').addEventListener('click', (e) => { craftState.border = !craftState.border; e.currentTarget.innerHTML = `<span>🖼️</span> Rand: ${craftState.border ? 'Aan' : 'Uit'}`; renderCraftCanvas(); });
+      document.querySelectorAll('#fontButtons button[data-font]').forEach((b) => b.addEventListener('click', () => { craftState.font = b.getAttribute('data-font'); setActiveButton('fontButtons', 'data-font', craftState.font); renderCraftCanvas(); }));
+      document.querySelectorAll('#effectButtons button[data-effect]').forEach((b) => b.addEventListener('click', () => { craftState.effect = b.getAttribute('data-effect'); setActiveButton('effectButtons', 'data-effect', craftState.effect); renderCraftCanvas(); }));
+      document.querySelectorAll('#stickerButtons button[data-emoji]').forEach((b) => b.addEventListener('click', () => {
+        craftState.stickers.push({ emoji: b.getAttribute('data-emoji'), x: 180 + Math.random() * (canvas.width - 360), y: 110 + Math.random() * (canvas.height - 220), size: 62 + Math.random() * 18, rot: (Math.random() - 0.5) * 0.5 });
+        craftState.history.push('sticker'); craftState.mode = 'move'; updateModeUI(); renderCraftCanvas();
+      }));
+      document.getElementById('btnModeMove').addEventListener('click', () => { craftState.mode = 'move'; updateModeUI(); });
+      document.getElementById('btnModeDraw').addEventListener('click', () => { craftState.mode = 'draw'; updateModeUI(); });
+      document.querySelectorAll('#brushColors button[data-color]').forEach((b) => b.addEventListener('click', () => {
+        craftState.brushColor = b.getAttribute('data-color');
+        document.querySelectorAll('#brushColors button').forEach((x) => { x.classList.remove('ring-2', 'ring-slate-800', 'border-4'); x.classList.add('ring-1', 'ring-slate-300', 'border-2'); });
+        b.classList.remove('ring-1', 'ring-slate-300', 'border-2'); b.classList.add('ring-2', 'ring-slate-800', 'border-4');
+        craftState.mode = 'draw'; updateModeUI();
+      }));
+      document.getElementById('btnUndo').addEventListener('click', () => {
+        const last = craftState.history.pop();
+        if (last === 'stroke') craftState.strokes.pop();
+        else if (last === 'sticker') craftState.stickers.pop();
+        else if (craftState.stickers.length) craftState.stickers.pop();
+        else if (craftState.strokes.length) craftState.strokes.pop();
+        renderCraftCanvas();
+      });
+      document.getElementById('btnClear').addEventListener('click', () => {
+        craftState.stickers = []; craftState.strokes = []; craftState.history = [];
+        renderCraftCanvas(); showToast('Alles schoongemaakt!', '🧹');
+      });
+      document.getElementById('btnSurprise').addEventListener('click', () => {
+        craftState.bg = ALL_BGS[Math.floor(Math.random() * ALL_BGS.length)];
+        craftState.font = ALL_FONTS[Math.floor(Math.random() * ALL_FONTS.length)];
+        craftState.effect = ALL_EFFECTS[Math.floor(Math.random() * ALL_EFFECTS.length)];
+        craftState.border = Math.random() > 0.25;
+        const pos = [
+          { x: 130 + Math.random() * 60, y: 110 + Math.random() * 50 },
+          { x: 810 + Math.random() * 60, y: 110 + Math.random() * 50 },
+          { x: 130 + Math.random() * 60, y: 370 + Math.random() * 50 },
+          { x: 810 + Math.random() * 60, y: 370 + Math.random() * 50 },
+        ];
+        craftState.stickers = pos.map((p) => ({ emoji: ALL_EMOJIS[Math.floor(Math.random() * ALL_EMOJIS.length)], x: p.x, y: p.y, size: 62 + Math.random() * 20, rot: (Math.random() - 0.5) * 0.5 }));
+        craftState.history = craftState.stickers.map(() => 'sticker');
+        setActiveButton('bgButtons', 'data-bg', craftState.bg);
+        setActiveButton('fontButtons', 'data-font', craftState.font);
+        setActiveButton('effectButtons', 'data-effect', craftState.effect);
+        document.getElementById('btnToggleBorder').innerHTML = `<span>🖼️</span> Rand: ${craftState.border ? 'Aan' : 'Uit'}`;
+        renderCraftCanvas(); showToast('Verrassing! Vind je hem mooi?', '🎉');
+      });
+      document.getElementById('btnDownload').addEventListener('click', () => {
+        const clean = (craftState.text || 'mijn-naam').trim().toLowerCase().replace(/[^a-z0-9]+/gi, '-');
+        const link = document.createElement('a');
+        link.download = `versierde-naam-${clean || 'kunstwerk'}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click(); showToast('Opgeslagen als PNG!', '💾');
+      });
+
+      // SCHERM 5: PRAKTIJKOPSTELLING (MAGNEET, NAALD & PUNAISE)
+      const expStep2Obs = document.getElementById('exp-step2-obs');
+      const expStep4Obs = document.getElementById('exp-step4-obs');
+      const step2Needle = document.getElementById('step2-needle');
+      const step3Magnet = document.getElementById('step3-magnet');
+      const step4LiftGroup = document.getElementById('step4-lift-group');
+      let step2Lifted = false, step4Lifted = false;
+
+      document.getElementById('btn-test-step2').addEventListener('click', () => {
+        step2Lifted = !step2Lifted;
+        step2Needle.style.transform = step2Lifted ? 'translateY(-35px)' : 'translateY(0)';
+        playTick(step2Lifted ? 500 : 420);
+      });
+
+      function updateStrokeUI() {
+        const n = appState.experiment.strokes;
+        document.getElementById('stroke-counter-badge').textContent = `${n} / 20 keer`;
+        document.getElementById('stroke-count-text').textContent = n;
+        document.getElementById('stroke-progress-bar').style.width = `${(n / 20) * 100}%`;
+      }
+      document.getElementById('btn-stroke-once').addEventListener('click', () => {
+        if (appState.experiment.strokes >= 20) { appState.experiment.strokes = 0; }
+        appState.experiment.strokes = Math.min(20, appState.experiment.strokes + 1);
+        saveState(); updateStrokeUI();
+        step3Magnet.style.transform = 'translateX(-48px) translateY(-10px)';
+        setTimeout(() => { step3Magnet.style.transform = 'translateX(0) translateY(0)'; }, 180);
+        playTick(540 + appState.experiment.strokes * 20);
+        if (appState.experiment.strokes === 20) showToast('20 keer gestreken! Test nu Stap 4!', '🧲');
+      });
+      document.getElementById('btn-stroke-20').addEventListener('click', () => {
+        appState.experiment.strokes = 20; saveState(); updateStrokeUI();
+        step3Magnet.style.transform = 'translateX(-48px) translateY(-10px)';
+        setTimeout(() => { step3Magnet.style.transform = 'translateX(0) translateY(0)'; }, 260);
+        playTick(920); showToast('20 keer gestreken! Test nu Stap 4!', '⚡');
+      });
+
+      document.getElementById('btn-test-step4').addEventListener('click', () => {
+        if (appState.experiment.strokes < 20) {
+          showToast('Strijk bij Stap 3 eerst 20 keer met de magneet langs de naald!', '🧲');
+          return;
+        }
+        step4Lifted = !step4Lifted;
+        step4LiftGroup.style.transform = step4Lifted ? 'translateY(-36px)' : 'translateY(0)';
+        playTick(step4Lifted ? 880 : 620);
+      });
+
+      expStep2Obs.addEventListener('input', () => { appState.experiment.step2Obs = expStep2Obs.value; saveState(); });
+      expStep4Obs.addEventListener('input', () => { appState.experiment.step4Obs = expStep4Obs.value; saveState(); });
+
+      document.getElementById('btn-finish-experiment').addEventListener('click', () => {
+        playToetersEnBellen();
+        launchConfetti(180);
+        showToast('Top gedaan, Schatgravers! Proefje helemaal geslaagd!', '🎉');
+      });
+
+      function syncExperimentUI() {
+        expStep2Obs.value = appState.experiment.step2Obs || '';
+        expStep4Obs.value = appState.experiment.step4Obs || '';
+        updateStrokeUI();
+      }
+
+      // Initialisatie bij opstarten
+      renderLoggedPlayers();
+      syncTombolaUI();
+      syncScreen3UI();
+      syncCraftScreenWithActivePlayer();
+      syncExperimentUI();
+      goToScreen(appState.currentScreen || 1);
+    })();
+  </script>
+</body>
+</html>
