@@ -151,7 +151,7 @@
         <button type="button" data-screen="2" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🔥</span><span class="hidden md:inline">2. Exodus &amp; Tombola</span><span class="md:hidden">2</span></button>
         <button type="button" data-screen="3" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🕵️</span><span class="hidden md:inline">3. Wie ben ik?</span><span class="md:hidden">3</span></button>
         <button type="button" data-screen="4" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🎨</span><span class="hidden md:inline">4. Naam versieren</span><span class="md:hidden">4</span></button>
-        <button type="button" data-screen="5" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🧲</span><span class="hidden md:inline">5. Proefje</span><span class="md:hidden">5</span></button>
+        <button type="button" data-screen="5" class="nav-pill rounded-2xl border-2 border-amber-200 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-1"><span>🧲</span><span class="hidden md:inline">5. Praktijkopstelling</span><span class="md:hidden">5</span></button>
       </nav>
     </div>
   </div>
@@ -538,151 +538,83 @@
       </div>
     </section>
 
-    <!-- SCHERM 5: PRAKTIJKOPSTELLING (MAGNEET, NAALD & PUNAISE) -->
+    <!-- SCHERM 5: LAATSTE SCHERM — DE PRAKTIJKOPSTELLING (MET JOUW ECHTE AFBEELDING) -->
     <section id="screen-5" class="screen-panel hidden space-y-6">
       <header class="text-center space-y-2">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border-2 border-sky-200 text-sky-700 text-xs sm:text-sm font-bold">
           <span>🧲</span><span>Scherm 5 • Laatste scherm: Praktijkopstelling</span>
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">Het Proefje: Punaise, Naald &amp; Magneet! 🧪</h1>
-        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">Volg de 4 stappen uit het stripverhaal met de echte spullen op tafel. Je kunt elk stapje ook op het scherm uittesten!</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">Praktijkopstelling 🧪</h1>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+          Voer de praktijkopstelling van de strip hieronder uit en vul daarna de twee vragen in.
+        </p>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- STAP 1 -->
-        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-yellow-300">
-          <div class="space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">1</span>
-              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 1</span>
-            </div>
-            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
-              LEG DE PUNAISE VOOR JE NEER MET DE PUNT NAAR BOVEN.
-            </div>
-          </div>
-          <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden">
-            <svg viewBox="0 0 320 170" class="w-full h-44">
-              <rect width="320" height="130" fill="#7dd3fc" />
-              <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
-              <ellipse cx="160" cy="136" rx="34" ry="11" fill="#94a3b8" stroke="#1e293b" stroke-width="3" />
-              <polygon points="154,132 160,72 166,132" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
-            </svg>
-          </div>
-        </article>
+      <!-- Kader voor de aangeleverde stripafbeelding -->
+      <section class="fruit-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-yellow-200 text-slate-900 text-xs sm:text-sm font-extrabold">📋 De opdracht in beeld</span>
+          <label for="praktijk-file-input" class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-extrabold border border-sky-300 transition">
+            🖼️ Stripafbeelding kiezen / wijzigen
+          </label>
+          <input type="file" id="praktijk-file-input" accept="image/*" class="hidden" />
+        </div>
 
-        <!-- STAP 2 -->
-        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-yellow-300">
-          <div class="space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">2</span>
-              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 2</span>
-            </div>
-            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
-              PAK DE NAALD EN HOUD HEM TEGEN DE PUNT VAN DE PUNAISE. BEWEEG DE NAALD OMHOOG.
-            </div>
-          </div>
-          <div class="space-y-3">
-            <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden">
-              <svg viewBox="0 0 320 170" class="w-full h-44">
-                <rect width="320" height="130" fill="#7dd3fc" />
-                <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
-                <ellipse cx="120" cy="136" rx="30" ry="10" fill="#94a3b8" stroke="#1e293b" stroke-width="3" />
-                <polygon points="115,132 120,76 125,132" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
-                <g id="step2-needle" style="transition: transform 0.6s ease;">
-                  <polygon points="120,74 265,42 267,50 122,78" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
-                  <circle cx="268" cy="46" r="14" fill="#fdba74" stroke="#1e293b" stroke-width="3" />
-                </g>
-              </svg>
-            </div>
-            <button type="button" id="btn-test-step2" class="push-btn w-full py-2.5 rounded-xl bg-sky-500 text-white font-extrabold text-sm shadow-[0_4px_0_#0369a1]">👆 Test in beeld: Beweeg naald omhoog</button>
-            <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
-              <div class="px-5 py-2.5 rounded-full bg-lime-500 border-2 border-slate-900 text-slate-900 font-extrabold text-xs sm:text-sm shrink-0">WAT GEBEURT ER?</div>
-              <input type="text" id="exp-step2-obs" placeholder="Typ wat er in jouw proefje gebeurt..." class="w-full rounded-xl border-2 border-lime-400 bg-lime-50/50 px-3.5 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-lime-600 focus:bg-white" />
-            </div>
-          </div>
-        </article>
+        <!-- De echte afbeelding (wordt getoond vanuit praktijkopstelling.png / proefje.png / gekozen bestand) -->
+        <div id="praktijk-dropzone" class="rounded-2xl overflow-hidden bg-slate-50 border-2 border-slate-200">
+          <img
+            id="praktijk-img"
+            src="praktijkopstelling.png"
+            alt="Praktijkopstelling stripafbeelding (punaise, naald en magneet)"
+            class="w-full h-auto block"
+          />
 
-        <!-- STAP 3 -->
-        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-orange-300">
-          <div class="space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">3</span>
-              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 3</span>
-            </div>
-            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
-              STRIJK NU MET DE MAGNEET TWINTIG KEER VAN BENEDEN NAAR BOVEN, LANGS DE NAALD.
-            </div>
-          </div>
-          <div class="space-y-3">
-            <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden relative">
-              <svg viewBox="0 0 320 170" class="w-full h-44">
-                <rect width="320" height="130" fill="#7dd3fc" />
-                <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
-                <ellipse cx="70" cy="136" rx="22" ry="7" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5" />
-                <polygon points="66,134 70,98 74,134" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" />
-                <polygon points="130,85 245,80 245,88 130,90" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
-                <g id="step3-magnet" style="transition: transform 0.2s ease;">
-                  <path d="M 195 100 C 175 100, 175 135, 195 135 L 225 135 L 225 123 L 198 123 C 189 123, 189 112, 198 112 L 225 112 L 225 100 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3" />
-                  <rect x="215" y="100" width="12" height="12" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
-                  <rect x="215" y="123" width="12" height="12" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
-                </g>
-              </svg>
-              <div id="stroke-counter-badge" class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-white/95 border-2 border-slate-800 text-xs font-extrabold text-slate-900">0 / 20 keer</div>
-            </div>
-            <div class="relative bg-orange-400 border-2 border-slate-900 rounded-2xl p-3.5 pl-7 text-slate-900 font-extrabold text-xs sm:text-sm uppercase leading-snug">
-              <span class="absolute -left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">!</span>
-              BEWEEG DE NAALD NU TWINTIG KEER LANGS DE MAGNEET. DOE DIT STEEDS OP DEZELFDE MANIER, DUS VAN BOVEN NAAR BENEDEN.
-            </div>
-            <div class="space-y-2">
-              <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
-                <div id="stroke-progress-bar" class="h-full bg-gradient-to-r from-orange-500 to-pink-500 transition-all duration-150" style="width: 0%;"></div>
-              </div>
-              <div class="flex gap-2">
-                <button type="button" id="btn-stroke-once" class="push-btn flex-1 py-2.5 rounded-xl bg-orange-500 text-white font-extrabold text-sm shadow-[0_4px_0_#c2410c]">
-                  🧲 Strijk +1 keer (<span id="stroke-count-text">0</span>/20)
-                </button>
-                <button type="button" id="btn-stroke-20" class="push-btn px-4 py-2.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm">⚡ Tel direct tot 20</button>
-              </div>
+          <!-- Als het bestand nog niet automatisch naast de HTML staat -->
+          <div id="praktijk-upload-prompt" class="hidden p-8 text-center space-y-3 border-2 border-dashed border-amber-300 bg-amber-50/70 rounded-2xl">
+            <div class="text-4xl">🖼️</div>
+            <h2 class="font-display text-xl font-extrabold text-slate-900">Plaats hier jouw stripafbeelding</h2>
+            <p class="text-sm text-slate-600 max-w-lg mx-auto">
+              Zet jouw stripafbeelding in dezelfde map als dit HTML-bestand met de naam <code>praktijkopstelling.png</code> (of <code>proefje.png</code>), óf selecteer/sleep het plaatje hieronder eenmalig:
+            </p>
+            <div>
+              <label for="praktijk-file-input" class="push-btn cursor-pointer inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 text-white font-extrabold text-sm shadow-[0_4px_0_#0369a1]">
+                <span>📁 Kies jouw stripafbeelding</span>
+              </label>
             </div>
           </div>
-        </article>
+        </div>
+      </section>
 
-        <!-- STAP 4 -->
-        <article class="fruit-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-4 border-lime-400">
-          <div class="space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full bg-slate-900 text-white font-display font-extrabold text-lg flex items-center justify-center">4</span>
-              <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase">Stap 4</span>
-            </div>
-            <div class="bg-yellow-300/90 border-2 border-yellow-500 rounded-2xl p-3.5 font-extrabold text-slate-900 text-sm sm:text-base uppercase">
-              HOUD DE NAALD NOG EEN KEER TEGEN DE PUNAISE EN BEWEEG DE NAALD VOORZICHTIG OMHOOG.
-            </div>
-          </div>
-          <div class="space-y-3">
-            <div class="bg-sky-200 rounded-2xl border-2 border-slate-800 overflow-hidden">
-              <svg viewBox="0 0 320 170" class="w-full h-44">
-                <rect width="320" height="130" fill="#7dd3fc" />
-                <rect y="130" width="320" height="40" fill="#facc15" stroke="#1e293b" stroke-width="3" />
-                <g id="step4-lift-group" style="transition: transform 0.7s ease;">
-                  <ellipse cx="120" cy="136" rx="30" ry="10" fill="#94a3b8" stroke="#1e293b" stroke-width="3" />
-                  <polygon points="115,132 120,76 125,132" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
-                  <polygon points="120,74 265,42 267,50 122,78" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
-                  <circle cx="268" cy="46" r="14" fill="#fdba74" stroke="#1e293b" stroke-width="3" />
-                </g>
-              </svg>
-            </div>
-            <button type="button" id="btn-test-step4" class="push-btn w-full py-2.5 rounded-xl bg-teal-500 text-white font-extrabold text-sm shadow-[0_4px_0_#0f766e]">👆 Test in beeld: Beweeg naald voorzichtig omhoog</button>
-            <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
-              <div class="px-5 py-2.5 rounded-full bg-lime-500 border-2 border-slate-900 text-slate-900 font-extrabold text-xs sm:text-sm shrink-0">WAT GEBEURT ER NU?</div>
-              <input type="text" id="exp-step4-obs" placeholder="Typ wat er nu gebeurt!" class="w-full rounded-xl border-2 border-lime-400 bg-lime-50/50 px-3.5 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-lime-600 focus:bg-white" />
-            </div>
-          </div>
-        </article>
-      </div>
+      <!-- De twee vragen uit de groene ovalen van de strip -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="fruit-card rounded-3xl p-5 sm:p-6 border-2 border-lime-400 space-y-3">
+          <label for="exp-step2-obs" class="inline-block px-4 py-1.5 rounded-full bg-lime-500 border-2 border-slate-900 text-slate-900 font-extrabold text-sm">
+            2. WAT GEBEURT ER?
+          </label>
+          <textarea
+            id="exp-step2-obs"
+            rows="3"
+            placeholder="Schrijf hier wat er bij stap 2 gebeurt..."
+            class="w-full rounded-2xl border-2 border-lime-300 bg-lime-50/40 px-4 py-3 text-base font-bold text-slate-900 focus:outline-none focus:border-lime-600 focus:bg-white transition resize-y"
+          ></textarea>
+        </div>
+
+        <div class="fruit-card rounded-3xl p-5 sm:p-6 border-2 border-lime-400 space-y-3">
+          <label for="exp-step4-obs" class="inline-block px-4 py-1.5 rounded-full bg-lime-500 border-2 border-slate-900 text-slate-900 font-extrabold text-sm">
+            4. WAT GEBEURT ER NU?
+          </label>
+          <textarea
+            id="exp-step4-obs"
+            rows="3"
+            placeholder="Schrijf hier wat er bij stap 4 gebeurt..."
+            class="w-full rounded-2xl border-2 border-lime-300 bg-lime-50/40 px-4 py-3 text-base font-bold text-slate-900 focus:outline-none focus:border-lime-600 focus:bg-white transition resize-y"
+          ></textarea>
+        </div>
+      </section>
 
       <div class="text-center pt-2">
         <button type="button" id="btn-finish-experiment" class="push-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-orange-500 to-yellow-500 text-white font-extrabold text-lg shadow-[0_6px_0_#be123c] inline-flex items-center gap-2">
-          <span>🎉 Proefje gelukt! Geef een Schatgravers-applaus!</span>
+          <span>🎉 Proefje afgerond!</span>
         </button>
       </div>
     </section>
@@ -721,11 +653,11 @@
         '🍉 KLAAR VOOR DE START:',
       ];
       const S3_QUESTIONS = [
-        { label: 'Een opvallend feitje of gewoonte', ph: 'Bijv. "Ik drink mijn koffie altijd met zout" of "Ik heb ooit een figurantenrol gehad."', color: 'pink-500', border: 'border-pink-200' },
-        { label: 'Een ongemakkelijke of verrassende bekentenis / guilty pleasure', ph: 'Bijv. "Ik kan niet slapen zonder de tv aan" of "Ik heb nog nooit een Harry Potter-film afgekeken."', color: 'orange-500', border: 'border-orange-200' },
-        { label: 'Een plek of reis die je heeft gevormd', ph: 'Bijv. "Mijn favoriete plek is een camping in de Ardennen" of "Ik ben ooit gestrand in Lissabon."', color: 'teal-500', border: 'border-teal-200' },
-        { label: 'Een verborgen talent, hobby of skill', ph: 'Bijv. "Ik los een Rubik\'s cube op in een minuut" of "Ik bak de beste appeltaart."', color: 'lime-500', border: 'border-lime-300' },
-        { label: 'Een sterke mening of uitspraak', ph: 'Bijv. "Ananas hoort absoluut op pizza" of "Vroeg opstaan is de enige manier om productief te zijn."', color: 'purple-500', border: 'border-purple-200' },
+        { label: 'Een opvallend feitje of gewoonte', ph: 'Bijv. "Ik drink mijn koffie altijd met zout" of "Ik heb ooit een figurantenrol gehad."', badgeCls: 'bg-pink-500', borderCls: 'border-pink-200', focusCls: 'focus:border-pink-500' },
+        { label: 'Een ongemakkelijke of verrassende bekentenis / guilty pleasure', ph: 'Bijv. "Ik kan niet slapen zonder de tv aan" of "Ik heb nog nooit een Harry Potter-film afgekeken."', badgeCls: 'bg-orange-500', borderCls: 'border-orange-200', focusCls: 'focus:border-orange-500' },
+        { label: 'Een plek of reis die je heeft gevormd', ph: 'Bijv. "Mijn favoriete plek is een camping in de Ardennen" of "Ik ben ooit gestrand in Lissabon."', badgeCls: 'bg-teal-500', borderCls: 'border-teal-200', focusCls: 'focus:border-teal-500' },
+        { label: 'Een verborgen talent, hobby of skill', ph: 'Bijv. "Ik los een Rubik\'s cube op in een minuut" of "Ik bak de beste appeltaart."', badgeCls: 'bg-lime-500', borderCls: 'border-lime-300', focusCls: 'focus:border-lime-500' },
+        { label: 'Een sterke mening of uitspraak', ph: 'Bijv. "Ananas hoort absoluut op pizza" of "Vroeg opstaan is de enige manier om productief te zijn."', badgeCls: 'bg-purple-500', borderCls: 'border-purple-200', focusCls: 'focus:border-purple-500' },
       ];
 
       let appState = loadState();
@@ -746,7 +678,7 @@
           shuffledOrder: [],
           guesses: {},
           revealed: false,
-          experiment: { step2Obs: '', strokes: 0, step4Obs: '' },
+          experiment: { step2Obs: '', step4Obs: '', imageDataUrl: '' },
         };
       }
       function loadState() {
@@ -873,6 +805,7 @@
         if (num === 2) syncTombolaUI();
         if (num === 3) syncScreen3UI();
         if (num === 4) syncCraftScreenWithActivePlayer();
+        if (num === 5) syncExperimentUI();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
       document.querySelectorAll('.nav-pill').forEach((b) => b.addEventListener('click', () => goToScreen(parseInt(b.getAttribute('data-screen'), 10))));
@@ -1113,17 +1046,17 @@
       S3_QUESTIONS.forEach((q, i) => {
         const idx = i + 1;
         const card = document.createElement('div');
-        card.className = `question-card fruit-card rounded-3xl p-5 sm:p-6 border-2 ${q.border}`;
+        card.className = `question-card fruit-card rounded-3xl p-5 sm:p-6 border-2 ${q.borderCls}`;
         card.setAttribute('data-index', String(idx));
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <label for="q${idx}" class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-${q.color} text-white text-xs font-extrabold">${idx}</span>
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full ${q.badgeCls} text-white text-xs font-extrabold">${idx}</span>
               <span>${q.label}</span>
             </label>
             <span class="lie-badge hidden items-center gap-1 px-2.5 py-1 rounded-full bg-orange-500 text-white text-xs font-bold shadow-sm">🤫 Leugentje!</span>
           </div>
-          <textarea id="q${idx}" name="q${idx}" rows="2" required class="mt-1 w-full rounded-2xl border-2 border-slate-200 bg-amber-50/40 px-4 py-3 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:border-${q.color} focus:bg-white transition resize-y"></textarea>
+          <textarea id="q${idx}" name="q${idx}" rows="2" required class="mt-1 w-full rounded-2xl border-2 border-slate-200 bg-amber-50/40 px-4 py-3 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none ${q.focusCls} focus:bg-white transition resize-y"></textarea>
           <div class="mt-3 flex justify-end">
             <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-orange-50 hover:border-orange-300 transition text-xs sm:text-sm font-bold text-slate-700">
               <input type="radio" name="lieIndex" value="${idx}" class="w-4 h-4 accent-orange-500 cursor-pointer" />
@@ -1488,7 +1421,6 @@
         { hex: '#ffffff', cls: 'bg-white', label: 'Witte stift' },
       ];
 
-      // Bouw stickers & penseelkleuren op
       const stickerBox = document.getElementById('stickerButtons');
       ALL_EMOJIS.forEach((em) => {
         const b = document.createElement('button');
@@ -1588,7 +1520,6 @@
         });
         ctx.restore();
 
-        // Naamtekst
         const text = (craftState.text || '').trim() || 'Jouw naam', cx = w / 2, cy = h / 2 + 10;
         let fontSize = craftState.font === 'Press Start 2P' ? 76 : 138;
         ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1735,50 +1666,64 @@
         link.click(); showToast('Opgeslagen als PNG!', '💾');
       });
 
-      // SCHERM 5: PRAKTIJKOPSTELLING (MAGNEET, NAALD & PUNAISE)
+      // SCHERM 5: PRAKTIJKOPSTELLING (ECHTE AFBEELDING + 2 VRAGEN)
+      const praktijkImg = document.getElementById('praktijk-img');
+      const praktijkUploadPrompt = document.getElementById('praktijk-upload-prompt');
+      const praktijkFileInput = document.getElementById('praktijk-file-input');
+      const praktijkDropzone = document.getElementById('praktijk-dropzone');
       const expStep2Obs = document.getElementById('exp-step2-obs');
       const expStep4Obs = document.getElementById('exp-step4-obs');
-      const step2Needle = document.getElementById('step2-needle');
-      const step3Magnet = document.getElementById('step3-magnet');
-      const step4LiftGroup = document.getElementById('step4-lift-group');
-      let step2Lifted = false, step4Lifted = false;
+      let imgFallbackStage = 0;
 
-      document.getElementById('btn-test-step2').addEventListener('click', () => {
-        step2Lifted = !step2Lifted;
-        step2Needle.style.transform = step2Lifted ? 'translateY(-35px)' : 'translateY(0)';
-        playTick(step2Lifted ? 500 : 420);
+      praktijkImg.addEventListener('load', () => {
+        praktijkImg.classList.remove('hidden');
+        praktijkUploadPrompt.classList.add('hidden');
       });
 
-      function updateStrokeUI() {
-        const n = appState.experiment.strokes;
-        document.getElementById('stroke-counter-badge').textContent = `${n} / 20 keer`;
-        document.getElementById('stroke-count-text').textContent = n;
-        document.getElementById('stroke-progress-bar').style.width = `${(n / 20) * 100}%`;
-      }
-      document.getElementById('btn-stroke-once').addEventListener('click', () => {
-        if (appState.experiment.strokes >= 20) { appState.experiment.strokes = 0; }
-        appState.experiment.strokes = Math.min(20, appState.experiment.strokes + 1);
-        saveState(); updateStrokeUI();
-        step3Magnet.style.transform = 'translateX(-48px) translateY(-10px)';
-        setTimeout(() => { step3Magnet.style.transform = 'translateX(0) translateY(0)'; }, 180);
-        playTick(540 + appState.experiment.strokes * 20);
-        if (appState.experiment.strokes === 20) showToast('20 keer gestreken! Test nu Stap 4!', '🧲');
-      });
-      document.getElementById('btn-stroke-20').addEventListener('click', () => {
-        appState.experiment.strokes = 20; saveState(); updateStrokeUI();
-        step3Magnet.style.transform = 'translateX(-48px) translateY(-10px)';
-        setTimeout(() => { step3Magnet.style.transform = 'translateX(0) translateY(0)'; }, 260);
-        playTick(920); showToast('20 keer gestreken! Test nu Stap 4!', '⚡');
+      praktijkImg.addEventListener('error', () => {
+        if (imgFallbackStage === 0) {
+          imgFallbackStage = 1;
+          praktijkImg.src = 'proefje.png';
+        } else {
+          praktijkImg.classList.add('hidden');
+          praktijkUploadPrompt.classList.remove('hidden');
+        }
       });
 
-      document.getElementById('btn-test-step4').addEventListener('click', () => {
-        if (appState.experiment.strokes < 20) {
-          showToast('Strijk bij Stap 3 eerst 20 keer met de magneet langs de naald!', '🧲');
+      function loadSelectedImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Kies een geldig afbeeldingsbestand.', '⚠️');
           return;
         }
-        step4Lifted = !step4Lifted;
-        step4LiftGroup.style.transform = step4Lifted ? 'translateY(-36px)' : 'translateY(0)';
-        playTick(step4Lifted ? 880 : 620);
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          imgFallbackStage = 2;
+          praktijkImg.src = dataUrl;
+          praktijkImg.classList.remove('hidden');
+          praktijkUploadPrompt.classList.add('hidden');
+          appState.experiment.imageDataUrl = dataUrl;
+          saveState();
+          showToast('Stripafbeelding geplaatst!', '🖼️');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      praktijkFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) loadSelectedImageFile(e.target.files[0]);
+      });
+
+      praktijkDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        praktijkDropzone.classList.add('ring-4', 'ring-sky-400');
+      });
+      praktijkDropzone.addEventListener('dragleave', () => {
+        praktijkDropzone.classList.remove('ring-4', 'ring-sky-400');
+      });
+      praktijkDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        praktijkDropzone.classList.remove('ring-4', 'ring-sky-400');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) loadSelectedImageFile(e.dataTransfer.files[0]);
       });
 
       expStep2Obs.addEventListener('input', () => { appState.experiment.step2Obs = expStep2Obs.value; saveState(); });
@@ -1787,16 +1732,19 @@
       document.getElementById('btn-finish-experiment').addEventListener('click', () => {
         playToetersEnBellen();
         launchConfetti(180);
-        showToast('Top gedaan, Schatgravers! Proefje helemaal geslaagd!', '🎉');
+        showToast('Top gedaan, Schatgravers! Proefje afgerond!', '🎉');
       });
 
       function syncExperimentUI() {
         expStep2Obs.value = appState.experiment.step2Obs || '';
         expStep4Obs.value = appState.experiment.step4Obs || '';
-        updateStrokeUI();
+        if (appState.experiment.imageDataUrl) {
+          imgFallbackStage = 2;
+          praktijkImg.src = appState.experiment.imageDataUrl;
+        }
       }
 
-      // Initialisatie bij opstarten
+      // Initialisatie
       renderLoggedPlayers();
       syncTombolaUI();
       syncScreen3UI();
@@ -1807,3 +1755,8 @@
   </script>
 </body>
 </html>
+```
+bijbelin1000seconden.be
+debijbel.nl
+github.com
+github.com
