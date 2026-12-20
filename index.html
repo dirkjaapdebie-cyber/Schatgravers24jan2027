@@ -1131,7 +1131,7 @@
         renderGuessBoard();
       }
 
-      document.querySelectorAll('input[name="lieIndex"]').forEach((r) => r.addEventListener('change', updateLieHighlight));
+      document.querySelectorAll('input[name="lieIndex"]').forEach((r) => r.addEventListener('change', () => {   if (r.checked) {     document.querySelectorAll('input[name="lieIndex"]').forEach((other) => {       if (other !== r) {         other.disabled = true;         const label = other.closest('label');         if (label) {           label.style.opacity = '0.45';           label.style.pointerEvents = 'none';         }       }     });   }   updateLieHighlight(); }));
       function updateLieHighlight() {
         const sel = document.querySelector('input[name="lieIndex"]:checked');
         const val = sel ? sel.value : null;
