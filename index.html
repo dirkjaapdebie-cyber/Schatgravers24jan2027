@@ -1222,11 +1222,20 @@
         document.getElementById('toggle-preview-text').textContent = hidden ? 'Toon anonieme spelkaart' : 'Verberg anonieme spelkaart';
         document.getElementById('toggle-preview-icon').classList.toggle('rotate-180', !hidden);
       });
-      document.getElementById('btn-reset').addEventListener('click', () => {
-        gameForm.reset(); currentSubmission = null; errorBanner.classList.add('hidden'); updateLieHighlight();
-        resultView.classList.add('hidden'); gameForm.classList.remove('hidden');
-        s3PlayerPicker.classList.remove('hidden'); renderS3PlayerPicker();
-      });
+     document.getElementById('btn-reset').addEventListener('click', () => {
+  gameForm.reset(); currentSubmission = null; errorBanner.classList.add('hidden');
+  document.querySelectorAll('input[name="lieIndex"]').forEach((r) => {
+    r.disabled = false;
+    const label = r.closest('label');
+    if (label) {
+      label.style.opacity = '';
+      label.style.pointerEvents = '';
+    }
+  });
+  updateLieHighlight();
+  resultView.classList.add('hidden'); gameForm.classList.remove('hidden');
+  s3PlayerPicker.classList.remove('hidden'); renderS3PlayerPicker();
+});
 
       // Raad-Spel Board
       function getAllParticipantNames() {
